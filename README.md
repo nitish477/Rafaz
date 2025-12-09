@@ -12,7 +12,6 @@ A premium real estate platform built with Next.js 15, featuring luxury property 
 - 🎨 **Modern UI**: Built with Tailwind CSS and shadcn/ui
 
 ## Tech Stack
-
 - **Framework**: Next.js 15 with App Router
 - **Styling**: Tailwind CSS v4
 - **UI Components**: shadcn/ui with Radix UI
