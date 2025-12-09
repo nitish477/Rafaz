@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "Rafaz Properties",
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
         alt: "Rafaz Properties - Dubai Luxury Real Estate",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rafaz Properties - Dubai's #1 Luxury Real Estate",
     description: "Discover Dubai's finest luxury properties with Rafaz Properties. Premium apartments, villas, penthouses, and off-plan projects.",
-    images: ["/images/twitter-image.jpg"],
+    images: ["/images/logo.png"],
     creator: "@rafazproperties",
   },
   alternates: {

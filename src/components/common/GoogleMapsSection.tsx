@@ -28,14 +28,24 @@ export default function GoogleMapsSection() {
   // Check if Google Maps is loaded
   useEffect(() => {
     const checkGoogleMaps = () => {
-      if (window.google && window.google.maps) {
+      // Check if Google Maps is fully loaded with Map constructor
+      const isGoogleMapsReady = () => {
+        return (
+          typeof window !== 'undefined' &&
+          window.google &&
+          window.google.maps &&
+          typeof window.google.maps.Map === 'function'
+        );
+      };
+
+      if (isGoogleMapsReady()) {
         setIsLoaded(true);
         return;
       }
       
       // Wait for Google Maps to load from global script
       const checkInterval = setInterval(() => {
-        if (window.google && window.google.maps) {
+        if (isGoogleMapsReady()) {
           setIsLoaded(true);
           clearInterval(checkInterval);
         }
@@ -44,7 +54,7 @@ export default function GoogleMapsSection() {
       // Clear interval after 10 seconds
       setTimeout(() => {
         clearInterval(checkInterval);
-        if (!window.google || !window.google.maps) {
+        if (!isGoogleMapsReady()) {
           setHasError(true);
         }
       }, 10000);
@@ -59,7 +69,14 @@ export default function GoogleMapsSection() {
 
     const initMap = () => {
       try {
-        const mapInstance = new google.maps.Map(mapRef.current!, {
+        // Double-check that Map constructor is available
+        if (typeof window === 'undefined' || !window.google || !window.google.maps || typeof window.google.maps.Map !== 'function') {
+          console.error('Google Maps Map constructor is not available');
+          setHasError(true);
+          return;
+        }
+
+        const mapInstance = new window.google.maps.Map(mapRef.current!, {
           center: { lat: 25.2048, lng: 55.2708 }, // Dubai center
           zoom: 11,
           restriction: {
@@ -205,7 +222,7 @@ export default function GoogleMapsSection() {
     const markers: google.maps.Marker[] = [];
 
     projects.forEach((project) => {
-      const marker = new google.maps.Marker({
+      const marker = new window.google.maps.Marker({
         position: { lat: project.latitude, lng: project.longitude },
         map: map,
         title: project.name,
@@ -217,12 +234,12 @@ export default function GoogleMapsSection() {
               <text x="20" y="25" text-anchor="middle" font-family="Arial" font-size="12" fill="#dbbb90">★</text>
             </svg>
           `),
-          scaledSize: new google.maps.Size(40, 50),
-          anchor: new google.maps.Point(20, 50)
+          scaledSize: new window.google.maps.Size(40, 50),
+          anchor: new window.google.maps.Point(20, 50)
         }
       });
 
-      const infoWindow = new google.maps.InfoWindow({
+      const infoWindow = new window.google.maps.InfoWindow({
         content: `
           <div class="p-4 max-w-xs">
             <h3 class="font-serif text-lg font-light text-gray-900 mb-2">${project.name}</h3>
@@ -242,13 +259,13 @@ export default function GoogleMapsSection() {
 
     // Fit map to show all markers within Dubai bounds
     if (markers.length > 0) {
-      const bounds = new google.maps.LatLngBounds();
+      const bounds = new window.google.maps.LatLngBounds();
       markers.forEach(marker => bounds.extend(marker.getPosition()!));
       
       // Ensure bounds are within Dubai area
-      const dubaiBounds = new google.maps.LatLngBounds(
-        new google.maps.LatLng(24.8, 54.8), // Southwest corner
-        new google.maps.LatLng(25.5, 55.6)  // Northeast corner
+      const dubaiBounds = new window.google.maps.LatLngBounds(
+        new window.google.maps.LatLng(24.8, 54.8), // Southwest corner
+        new window.google.maps.LatLng(25.5, 55.6)  // Northeast corner
       );
       
       // If markers are within Dubai bounds, fit to markers, otherwise use Dubai bounds

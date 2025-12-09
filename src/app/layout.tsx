@@ -95,7 +95,7 @@ export const metadata: Metadata = {
     description: "Discover Dubai's finest luxury properties with Rafaz Properties. Premium apartments, villas, penthouses, and off-plan projects in Dubai Marina, Downtown Dubai, Palm Jumeirah, and Business Bay.",
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: '/images/logo.png',
         width: 1200,
         height: 630,
         alt: 'Rafaz Properties - Dubai Luxury Real Estate',
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Rafaz Properties - Dubai's #1 Luxury Real Estate",
     description: "Discover Dubai's finest luxury properties with Rafaz Properties. Premium apartments, villas, penthouses, and off-plan projects.",
-    images: ['/images/twitter-image.jpg'],
+    images: ['/images/logo.png'],
     creator: '@rafazproperties',
   },
   robots: {
@@ -138,6 +138,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${trajanPro.variable} antialiased`}>
       <head>
+        {/* Favicon links for better browser and search engine support */}
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        
         {/* Preconnect to external domains for faster loading */}
         <link rel="preconnect" href="https://www.google.com" />
         <link rel="preconnect" href="https://www.gstatic.com" />
@@ -169,7 +177,7 @@ export default function RootLayout({
               "description": "Dubai's premier luxury real estate agency specializing in premium properties, off-plan projects, and investment opportunities.",
               "url": "https://rafazproperties.ae",
               "logo": "https://rafazproperties.ae/images/logo.png",
-              "image": "https://rafazproperties.ae/images/og-image.jpg",
+              "image": "https://rafazproperties.ae/images/logo.png",
               "telephone": "+971 4 123 4567",
               "email": "info@rafazproperties.ae",
               "address": {
