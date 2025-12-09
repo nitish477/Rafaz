@@ -1,3 +1,4 @@
+"use client";
 import { getAllBuyPropertiesById } from "@/src/api/buy";
 import { api } from "@/src/lib/axios";
 import EnquireForm from "@/src/components/common/enquireForm";
