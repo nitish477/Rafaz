@@ -1,0 +1,655 @@
+"use client";
+
+import { useMemo } from "react";
+import LeadForm from "@/src/components/common/LeadForm";
+import { Shield, Award, Users, CheckCircle, Star, Building2, MapPin, Home, TrendingUp, Phone, Mail } from "lucide-react";
+import { Card, CardContent } from "@/src/components/ui/card";
+import { Button } from "@/src/components/ui/button";
+import Image from "next/image";
+import { motion } from "framer-motion";
+
+// Animation variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+export default function LandingPageContent() {
+
+  // Memoize static data for performance
+  const trustIndicators = useMemo(() => [
+    {
+      icon: Shield,
+      title: "Licensed & Certified",
+      description: "Fully licensed real estate agency in Dubai, UAE"
+    },
+    {
+      icon: Award,
+      title: "Award-Winning Service",
+      description: "Recognized for excellence in luxury real estate"
+    },
+    {
+      icon: Users,
+      title: "500+ Happy Clients",
+      description: "Trusted by hundreds of satisfied property buyers"
+    },
+    {
+      icon: CheckCircle,
+      title: "100% Transparent",
+      description: "No hidden fees, clear pricing, honest advice"
+    }
+  ], []);
+
+  const testimonials = useMemo(() => [
+    {
+      name: "Ahmed Al Maktoum",
+      location: "Dubai Marina",
+      rating: 5,
+      text: "Rafaz Properties helped me find my dream apartment in Dubai Marina. Their team was professional, knowledgeable, and made the entire process seamless.",
+      property: "2BR Apartment"
+    },
+    {
+      name: "Sarah Johnson",
+      location: "Downtown Dubai",
+      rating: 5,
+      text: "Excellent service from start to finish. They understood exactly what I was looking for and found the perfect property within my budget.",
+      property: "3BR Penthouse"
+    },
+    {
+      name: "Mohammed Hassan",
+      location: "Palm Jumeirah",
+      rating: 5,
+      text: "The best real estate experience I've had in Dubai. Professional, trustworthy, and always available to answer questions.",
+      property: "4BR Villa"
+    }
+  ], []);
+
+  const services = useMemo(() => [
+    {
+      icon: Home,
+      title: "Property Sales",
+      description: "Find your perfect home or investment property in Dubai's most prestigious locations"
+    },
+    {
+      icon: Building2,
+      title: "Off-Plan Projects",
+      description: "Invest in Dubai's latest developments with exclusive access to pre-launch projects"
+    },
+    {
+      icon: TrendingUp,
+      title: "Property Investment",
+      description: "Expert guidance on property investment opportunities with high ROI potential"
+    },
+    {
+      icon: MapPin,
+      title: "Prime Locations",
+      description: "Properties in Dubai Marina, Downtown Dubai, Palm Jumeirah, and Business Bay"
+    }
+  ], []);
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section with Form */}
+      <section className="relative bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] py-12 md:py-20 px-4 md:px-6 lg:px-8 overflow-hidden">
+        {/* Decorative background elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        </div>
+        
+        <div className="container mx-auto max-w-7xl relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left Side - Form */}
+            <motion.div 
+              className="order-2 lg:order-1"
+              initial="hidden"
+              animate="visible"
+              variants={fadeInUp}
+            >
+              <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100 hover:shadow-2xl transition-shadow duration-300">
+                <div className="mb-6 text-center">
+                  <h1 className="text-3xl md:text-4xl font-serif font-light text-gray-900 mb-3">
+                    Get Started Today
+                  </h1>
+                  <p className="text-gray-600 font-serif text-sm md:text-base">
+                    Fill out the form below and our expert team will contact you within 24 hours
+                  </p>
+                </div>
+                <LeadForm
+                  source="Landing Page"
+                  title=""
+                  subtitle=""
+                  showPropertyType={true}
+                  showBudget={true}
+                  showLocation={true}
+                  compact={false}
+                />
+              </div>
+            </motion.div>
+
+            {/* Right Side - Hero Content */}
+            <motion.div 
+              className="order-1 lg:order-2 text-center lg:text-left"
+              initial="hidden"
+              animate="visible"
+              variants={fadeInUp}
+              transition={{ delay: 0.2 }}
+            >
+              <div className="mb-6">
+                <motion.div 
+                  className="inline-block mb-4"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  <span className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] bg-[#dbbb90]/10 px-4 py-2 rounded-full inline-block">
+                    Dubai's #1 Luxury Real Estate
+                  </span>
+                </motion.div>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-light text-gray-900 mb-4 md:mb-6 leading-tight">
+                  Your Trusted Partner in
+                  <span className="block text-[#dbbb90] font-normal mt-2">Dubai Real Estate</span>
+                </h2>
+                <p className="text-base md:text-lg lg:text-xl text-gray-600 font-serif leading-relaxed mb-6 md:mb-8 max-w-xl">
+                  Discover premium properties in Dubai's most prestigious locations. 
+                  With years of experience and a commitment to excellence, we help you 
+                  find your perfect home or investment opportunity.
+                </p>
+              </div>
+
+              {/* Quick Stats */}
+              <motion.div 
+                className="grid grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+              >
+                <motion.div 
+                  className="bg-white rounded-xl p-4 md:p-5 shadow-md border border-gray-100 hover:shadow-lg hover:border-[#dbbb90]/30 transition-all duration-300"
+                  variants={fadeInUp}
+                >
+                  <div className="text-2xl md:text-3xl font-serif font-bold text-[#dbbb90] mb-1">500+</div>
+                  <div className="text-xs md:text-sm text-gray-600 font-serif">Happy Clients</div>
+                </motion.div>
+                <motion.div 
+                  className="bg-white rounded-xl p-4 md:p-5 shadow-md border border-gray-100 hover:shadow-lg hover:border-[#dbbb90]/30 transition-all duration-300"
+                  variants={fadeInUp}
+                >
+                  <div className="text-2xl md:text-3xl font-serif font-bold text-[#dbbb90] mb-1">1000+</div>
+                  <div className="text-xs md:text-sm text-gray-600 font-serif">Properties Sold</div>
+                </motion.div>
+              </motion.div>
+
+              {/* Contact Info */}
+              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+                <a
+                  href="tel:+97143307959"
+                  className="flex items-center gap-3 text-gray-700 hover:text-[#dbbb90] transition-all duration-300 font-serif group"
+                  aria-label="Call us at +971 43 307 959"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
+                    <Phone className="w-5 h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
+                  </div>
+                  <span className="text-sm md:text-base">+971 43 307 959</span>
+                </a>
+                <a
+                  href="mailto:info@rafazproperties.com"
+                  className="flex items-center gap-3 text-gray-700 hover:text-[#dbbb90] transition-all duration-300 font-serif group"
+                  aria-label="Email us at info@rafazproperties.com"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
+                    <Mail className="w-5 h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
+                  </div>
+                  <span className="text-sm md:text-base break-all">info@rafazproperties.com</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Indicators Section */}
+      <section className="py-16 md:py-20 bg-white px-4 md:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
+          <motion.div 
+            className="text-center mb-12"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-gray-900 mb-4">
+              Why Clients Trust Rafaz Properties
+            </h2>
+            <p className="text-base md:text-lg text-gray-600 font-serif max-w-2xl mx-auto">
+              We are committed to providing exceptional service and building lasting relationships with our clients
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {trustIndicators.map((indicator, index) => {
+              const Icon = indicator.icon;
+              return (
+                <motion.div key={index} variants={fadeInUp}>
+                  <Card className="border border-gray-200 hover:border-[#dbbb90] transition-all duration-300 hover:shadow-lg h-full group">
+                    <CardContent className="p-5 md:p-6 text-center h-full flex flex-col">
+                      <div className="w-14 h-14 md:w-16 md:h-16 mx-auto mb-4 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
+                        <Icon className="w-7 h-7 md:w-8 md:h-8 text-[#dbbb90] group-hover:text-white transition-colors" />
+                      </div>
+                      <h3 className="text-lg md:text-xl font-serif font-medium text-gray-900 mb-2">
+                        {indicator.title}
+                      </h3>
+                      <p className="text-gray-600 font-serif text-xs md:text-sm flex-grow">
+                        {indicator.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* About Company Section */}
+      <section className="py-16 md:py-20 bg-gradient-to-br from-[#F8F6F0] to-white px-4 md:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeInUp}
+            >
+              <div className="mb-6">
+                <span className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90]">
+                  About Us
+                </span>
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-gray-900 mt-3 md:mt-4 mb-4 md:mb-6">
+                  Rafaz Properties
+                </h2>
+                <p className="text-base md:text-lg text-gray-700 font-serif leading-relaxed mb-4 md:mb-6">
+                  Rafaz Properties is a premier real estate agency based in Dubai, UAE, specializing 
+                  in luxury properties and exceptional service. With our deep knowledge of the Dubai 
+                  real estate market, we connect discerning clients with exceptional properties in 
+                  the most prestigious locations.
+                </p>
+                <p className="text-base md:text-lg text-gray-700 font-serif leading-relaxed mb-4 md:mb-6">
+                  Our team of experienced professionals is dedicated to understanding your unique 
+                  needs and providing personalized solutions. Whether you're looking to buy, sell, 
+                  or invest, we're here to guide you every step of the way.
+                </p>
+                <div className="bg-white rounded-xl p-5 md:p-6 shadow-md border border-gray-100 mb-6 hover:shadow-lg transition-shadow duration-300">
+                  <h3 className="text-lg md:text-xl font-serif font-medium text-gray-900 mb-3 md:mb-4">
+                    Company Information
+                  </h3>
+                  <div className="space-y-2 md:space-y-3 text-gray-700 font-serif text-sm md:text-base">
+                    <p className="flex items-start gap-2">
+                      <Building2 className="w-4 h-4 md:w-5 md:h-5 text-[#dbbb90] mt-0.5 flex-shrink-0" />
+                      <span>Silver Tower - Business Bay - Dubai - United Arab Emirates</span>
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 md:w-5 md:h-5 text-[#dbbb90] flex-shrink-0" />
+                      <a href="tel:+97143307959" className="hover:text-[#dbbb90] transition-colors" aria-label="Call us">
+                        +971 43 307 959
+                      </a>
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <Mail className="w-4 h-4 md:w-5 md:h-5 text-[#dbbb90] flex-shrink-0" />
+                      <a href="mailto:info@rafazproperties.com" className="hover:text-[#dbbb90] transition-colors break-all" aria-label="Email us">
+                        info@rafazproperties.com
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              className="relative"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="relative h-[300px] sm:h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-xl group">
+                <Image
+                  src="/images/building.jpg"
+                  alt="Dubai Real Estate - Rafaz Properties"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-white rounded-xl p-4 md:p-6 shadow-xl border border-gray-100 hidden sm:block">
+                <div className="text-3xl md:text-4xl font-serif font-bold text-[#dbbb90] mb-1 md:mb-2">10+</div>
+                <div className="text-xs md:text-sm text-gray-600 font-serif">Years of Excellence</div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-16 md:py-20 bg-white px-4 md:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
+          <motion.div 
+            className="text-center mb-12"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-gray-900 mb-4">
+              Our Services
+            </h2>
+            <p className="text-base md:text-lg text-gray-600 font-serif max-w-2xl mx-auto">
+              Comprehensive real estate solutions tailored to your needs
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <motion.div key={index} variants={fadeInUp}>
+                  <Card className="border border-gray-200 hover:border-[#dbbb90] transition-all duration-300 hover:shadow-lg group h-full">
+                    <CardContent className="p-5 md:p-6 h-full flex flex-col">
+                      <div className="w-12 h-12 rounded-lg bg-[#dbbb90]/10 flex items-center justify-center mb-4 group-hover:bg-[#dbbb90] transition-colors">
+                        <Icon className="w-6 h-6 text-[#dbbb90] group-hover:text-white transition-colors" />
+                      </div>
+                      <h3 className="text-lg md:text-xl font-serif font-medium text-gray-900 mb-3">
+                        {service.title}
+                      </h3>
+                      <p className="text-gray-600 font-serif text-sm leading-relaxed flex-grow">
+                        {service.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 md:py-20 bg-gradient-to-br from-[#F8F6F0] to-white px-4 md:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
+          <motion.div 
+            className="text-center mb-12"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-gray-900 mb-4">
+              What Our Clients Say
+            </h2>
+            <p className="text-base md:text-lg text-gray-600 font-serif max-w-2xl mx-auto">
+              Don't just take our word for it - hear from our satisfied clients
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {testimonials.map((testimonial, index) => (
+              <motion.div key={index} variants={fadeInUp}>
+                <Card className="border border-gray-200 hover:shadow-lg transition-all duration-300 h-full group">
+                  <CardContent className="p-5 md:p-6 h-full flex flex-col">
+                    <div className="flex items-center gap-1 mb-4">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 md:w-5 md:h-5 text-[#dbbb90] fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-gray-700 font-serif mb-4 leading-relaxed text-sm md:text-base flex-grow">
+                      "{testimonial.text}"
+                    </p>
+                    <div className="border-t border-gray-200 pt-4">
+                      <p className="font-serif font-medium text-gray-900 mb-1 text-sm md:text-base">
+                        {testimonial.name}
+                      </p>
+                      <p className="text-xs md:text-sm text-gray-600 font-serif">
+                        {testimonial.property} • {testimonial.location}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Property Information Section */}
+      <section className="py-16 md:py-20 bg-white px-4 md:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
+          <motion.div 
+            className="text-center mb-12"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-gray-900 mb-4">
+              Dubai's Finest Properties
+            </h2>
+            <p className="text-base md:text-lg text-gray-600 font-serif max-w-2xl mx-auto">
+              Explore our curated selection of luxury properties in Dubai's most prestigious locations
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {/* Property Types */}
+            <motion.div variants={fadeInUp}>
+              <Card className="border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 group h-full flex flex-col">
+                <div className="relative h-40 md:h-48 overflow-hidden group-hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-[#dbbb90] to-[#C2A17B]">
+                  <Image
+                    src="/images/property1.jpeg"
+                    alt="Luxury Apartments in Dubai Marina"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
+                  <div className="absolute top-3 left-3 z-20">
+                    <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-xs font-serif font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                      Apartments
+                    </span>
+                  </div>
+                </div>
+                <CardContent className="p-5 md:p-6 flex-grow flex flex-col">
+                  <h3 className="text-lg md:text-xl font-serif font-medium text-gray-900 mb-3">
+                    Luxury Apartments
+                  </h3>
+                  <p className="text-gray-600 font-serif text-xs md:text-sm mb-4 flex-grow">
+                    Stunning apartments in Dubai Marina, Downtown Dubai, and Business Bay with world-class amenities
+                  </p>
+                  <ul className="space-y-2 text-xs md:text-sm text-gray-600 font-serif">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>1-4 Bedrooms</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>Premium Locations</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>Modern Amenities</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeInUp}>
+              <Card className="border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 group h-full flex flex-col">
+                <div className="relative h-40 md:h-48 overflow-hidden group-hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-[#C2A17B] to-[#dbbb90]">
+                  <Image
+                    src="/images/property2.jpeg"
+                    alt="Exclusive Villas in Palm Jumeirah"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
+                  <div className="absolute top-3 left-3 z-20">
+                    <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-xs font-serif font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                      Villas
+                    </span>
+                  </div>
+                </div>
+                <CardContent className="p-5 md:p-6 flex-grow flex flex-col">
+                  <h3 className="text-lg md:text-xl font-serif font-medium text-gray-900 mb-3">
+                    Exclusive Villas
+                  </h3>
+                  <p className="text-gray-600 font-serif text-xs md:text-sm mb-4 flex-grow">
+                    Spacious villas in Palm Jumeirah, Dubai Hills Estate, and other prime locations
+                  </p>
+                  <ul className="space-y-2 text-xs md:text-sm text-gray-600 font-serif">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>3-7 Bedrooms</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>Private Gardens</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>Luxury Finishes</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeInUp}>
+              <Card className="border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 group h-full flex flex-col">
+                <div className="relative h-40 md:h-48 overflow-hidden group-hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-[#dbbb90] to-[#B8941F]">
+                  <Image
+                    src="/images/property3.jpeg"
+                    alt="Off-Plan Projects in Dubai"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
+                  <div className="absolute top-3 left-3 z-20">
+                    <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-xs font-serif font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                      Off-Plan
+                    </span>
+                  </div>
+                </div>
+                <CardContent className="p-5 md:p-6 flex-grow flex flex-col">
+                  <h3 className="text-lg md:text-xl font-serif font-medium text-gray-900 mb-3">
+                    Off-Plan Projects
+                  </h3>
+                  <p className="text-gray-600 font-serif text-xs md:text-sm mb-4 flex-grow">
+                    Invest in Dubai's latest developments with exclusive pre-launch access and payment plans
+                  </p>
+                  <ul className="space-y-2 text-xs md:text-sm text-gray-600 font-serif">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>Flexible Payment Plans</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>High ROI Potential</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-[#dbbb90] flex-shrink-0" />
+                      <span>Developer Partnerships</span>
+                    </li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Final CTA Section */}
+      <section className="py-16 md:py-20 bg-gradient-to-br from-[#dbbb90] to-[#C2A17B] px-4 md:px-6 lg:px-8 relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <motion.div 
+          className="container mx-auto max-w-4xl text-center relative z-10"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+        >
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-light text-white mb-4 md:mb-6">
+            Ready to Find Your Dream Property?
+          </h2>
+          <p className="text-base md:text-lg lg:text-xl text-white/90 font-serif mb-6 md:mb-8 max-w-2xl mx-auto">
+            Contact us today and let our expert team help you find the perfect property in Dubai
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+            <Button
+              asChild
+              className="bg-white text-[#dbbb90] hover:bg-gray-100 font-serif px-6 md:px-8 py-5 md:py-6 text-base md:text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <a href="tel:+97143307959" aria-label="Call us at +971 43 307 959">Call Us Now</a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="border-2 border-white text-white hover:bg-white/10 font-serif px-6 md:px-8 py-5 md:py-6 text-base md:text-lg transition-all duration-300"
+            >
+              <a href="mailto:info@rafazproperties.com" aria-label="Email us at info@rafazproperties.com">Send Email</a>
+            </Button>
+          </div>
+        </motion.div>
+      </section>
+    </div>
+  );
+}
+
