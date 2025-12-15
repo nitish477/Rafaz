@@ -479,13 +479,10 @@ export default function LandingPageContent() {
             <motion.div variants={fadeInUp}>
               <Card className="border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 group h-full flex flex-col">
                 <div className="relative h-40 md:h-48 overflow-hidden group-hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-[#dbbb90] to-[#C2A17B]">
-                  <Image
+                  <img
                     src="/images/property1.jpeg"
                     alt="Luxury Apartments in Dubai Marina"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    unoptimized
+                    className="w-full h-full object-cover"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
@@ -523,13 +520,10 @@ export default function LandingPageContent() {
             <motion.div variants={fadeInUp}>
               <Card className="border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 group h-full flex flex-col">
                 <div className="relative h-40 md:h-48 overflow-hidden group-hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-[#C2A17B] to-[#dbbb90]">
-                  <Image
+                  <img
                     src="/images/property2.jpeg"
                     alt="Exclusive Villas in Palm Jumeirah"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    unoptimized
+                    className="w-full h-full object-cover"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
@@ -567,13 +561,10 @@ export default function LandingPageContent() {
             <motion.div variants={fadeInUp}>
               <Card className="border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 group h-full flex flex-col">
                 <div className="relative h-40 md:h-48 overflow-hidden group-hover:scale-105 transition-transform duration-300 bg-gradient-to-br from-[#dbbb90] to-[#B8941F]">
-                  <Image
+                  <img
                     src="/images/property3.jpeg"
                     alt="Off-Plan Projects in Dubai"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    unoptimized
+                    className="w-full h-full object-cover"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
