@@ -8,7 +8,7 @@ import { useLanguage } from "@/src/contexts/LanguageContext";
 const sitemapLinks = [
   { href: "/buy", label: "Buy" },
   { href: "/off-plan-projects-in-dubai", label: "Off-Plan" },
-  { href: "/rent", label: "Rent" },
+  // { href: "/rent", label: "Rent" }, // Temporarily disabled
   { href: "/communities", label: "Communities" },
   { href: "/whyDubai", label: "Why Dubai" },
   { href: "/service", label: "Services" },

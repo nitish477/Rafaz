@@ -182,17 +182,32 @@ function Buy() {
           property_name: prop.property_name || prop.name || prop.title || nameField,
         location: prop.location ? 
           (typeof prop.location === 'object' 
-            ? `${prop.location.community || ''}, ${prop.location.city || 'Dubai'}`.replace(/^,\s*|,\s*$/g, '')
+            ? [
+                prop.location.sub_community,
+                prop.location.community,
+                prop.location.city || 'Dubai'
+              ].filter(Boolean).join(', ')
             : prop.location)
           : 'Dubai, UAE',
-        price: prop.price || 0,
-        bedrooms: parseInt(prop.bedRooms || prop.bedrooms || 0),
+        price: prop.price || prop.newParam?.price || 0,
+        bedrooms: parseInt(prop.bedRooms || prop.bedrooms || prop.newParam?.bedroomMin || 0),
         bathrooms: parseInt(prop.bathrooms || 0),
-        area: prop.size || prop.area || 0,
+        area: prop.size || prop.area || prop.newParam?.size_min || 0,
           property_type: prop.property_type,
           photos: prop.photos || [],
           developer: prop.developer?.name || prop.developer,
           status: prop.status,
+          // Additional details for enhanced card display
+          sizeMin: prop.newParam?.size_min,
+          sizeMax: prop.newParam?.size_max,
+          bedroomMin: prop.newParam?.bedroomMin,
+          bedroomMax: prop.newParam?.bedroomMax,
+          propertyTypes: prop.propertyTypes || [],
+          handoverTime: prop.newParam?.handoverTime,
+          amenities: prop.newParam?.amenities || [],
+          totalUnits: prop.newParam?.totalUnits,
+          totalFloors: prop.newParam?.totalFloor,
+          projectStatus: prop.projectStatus || prop.status,
           // Mark if it's an off-plan property
           isOffPlan: offPlanProperties.some((op: any) => op.id === prop.id || op.name === prop.name)
         };
@@ -943,11 +958,28 @@ function Buy() {
               photos={obj?.photos?.[0] || "/images/building.jpg"}
               title={obj?.title || "Luxury Property"}
               location={obj?.location || "Dubai, UAE"}
-              price={obj?.price ? `AED ${obj.price.toLocaleString()}` : "Price on request"}
-              bedrooms={obj?.bedrooms || 0}
-              bathrooms={obj?.bathrooms || 0}
-              area={obj?.area ? `${obj.area} sq ft` : "N/A"}
+              price={
+                obj?.price 
+                  ? `FROM AED ${obj.price.toLocaleString()}` 
+                  : obj?.newParam?.price 
+                    ? `FROM AED ${obj.newParam.price.toLocaleString()}`
+                    : "Price on request"
+              }
+              bedrooms={obj?.bedrooms && obj.bedrooms > 0 ? obj.bedrooms : 0}
+              bathrooms={obj?.bathrooms && obj.bathrooms > 0 ? obj.bathrooms : 0}
+              area={obj?.area && obj.area > 0 ? `${obj.area} sq ft` : "N/A"}
               propertyId={obj?.id?.toString() || i.toString()}
+              sizeMin={obj?.sizeMin}
+              sizeMax={obj?.sizeMax}
+              bedroomMin={obj?.bedroomMin}
+              bedroomMax={obj?.bedroomMax}
+              propertyTypes={obj?.propertyTypes}
+              developer={obj?.developer}
+              handoverTime={obj?.handoverTime}
+              amenities={obj?.amenities}
+              totalUnits={obj?.totalUnits}
+              totalFloors={obj?.totalFloors}
+              projectStatus={obj?.projectStatus}
               onClick={() => {
                 // Use name first (as API returns name, not project_name)
                 // Ensure we always have a name, even if we have to generate one

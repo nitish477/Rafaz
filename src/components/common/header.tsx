@@ -49,7 +49,7 @@ export default function Header() {
 
   const navLinks = [
     { href: "/buy", label: t('navigation.buy') },
-    { href: "/rent", label: t('navigation.rent') },
+    // { href: "/rent", label: t('navigation.rent') }, // Temporarily disabled
     { href: "/off-plan-projects-in-dubai", label: t('navigation.projects') },
     { href: "/team", label: t('navigation.teams') },
     { href: "/communities", label: t('navigation.areas') },
@@ -91,7 +91,7 @@ export default function Header() {
 
   const headerLink = [
     { href: "/buy", label: t('navigation.buy') },
-    { href: "/rent", label: t('navigation.rent') },
+    // { href: "/rent", label: t('navigation.rent') }, // Temporarily disabled
     { href: "/off-plan-projects-in-dubai", label: t('navigation.projects') },
     { href: "/team", label: t('navigation.teams') },
     { href: "/communities", label: t('navigation.areas') },
