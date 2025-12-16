@@ -1,3 +1,24 @@
+/**
+ * ⚠️ DEPRECATED: This component does NOT work in Next.js App Router (13+)
+ * 
+ * The `next/head` component only works in Pages Router, not App Router.
+ * In App Router, use the Metadata API instead by exporting metadata from:
+ * - layout.tsx files (for route groups)
+ * - page.tsx files (for individual pages)
+ * 
+ * Example:
+ * ```tsx
+ * export const metadata: Metadata = {
+ *   title: "Page Title",
+ *   description: "Page description",
+ *   // ... other metadata
+ * };
+ * ```
+ * 
+ * This component is kept for reference but should NOT be used.
+ * All pages should use the Metadata API via layout.tsx or page.tsx files.
+ */
+
 "use client";
 
 import Head from "next/head";
