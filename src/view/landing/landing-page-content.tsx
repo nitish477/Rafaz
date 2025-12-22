@@ -6,6 +6,7 @@ import { Shield, Award, Users, CheckCircle, Star, Building2, MapPin, Home, Trend
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Button } from "@/src/components/ui/button";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 // Enhanced animation variants
@@ -215,22 +216,22 @@ export default function LandingPageContent() {
     { value: "500+", label: "Happy Clients", icon: Users },
     { value: "1000+", label: "Properties Sold", icon: Home },
     { value: "AED 2B+", label: "Total Sales Volume", icon: TrendingUp },
-    { value: "10+", label: "Years Experience", icon: Award }
+    // { value: "10+", label: "Years Experience", icon: Award }
   ], []);
 
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section with Form */}
-      <section className="relative bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] py-12 md:py-20 px-4 md:px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] pt-24 sm:pt-20 md:pt-24 lg:pt-28 pb-8 sm:pb-12 md:pb-16 lg:pb-20 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
         {/* Enhanced decorative background elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#dbbb90]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
-          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#dbbb90]/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-[400px] h-[400px] bg-[#dbbb90]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute top-0 right-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#dbbb90]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#dbbb90]/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 animate-pulse" style={{ animationDelay: '1s' }}></div>
+          <div className="absolute top-1/2 left-1/2 w-[250px] sm:w-[300px] md:w-[400px] h-[250px] sm:h-[300px] md:h-[400px] bg-[#dbbb90]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
         </div>
         
         <div className="container mx-auto max-w-7xl relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
             {/* Left Side - Form */}
             <motion.div 
               className="order-2 lg:order-1"
@@ -238,20 +239,20 @@ export default function LandingPageContent() {
               animate="visible"
               variants={fadeInUp}
             >
-              <div className="bg-white rounded-3xl shadow-2xl p-6 md:p-8 border border-gray-100 hover:shadow-3xl transition-all duration-500 relative overflow-hidden group">
+              <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 border border-gray-100 hover:shadow-3xl transition-all duration-500 relative overflow-hidden group">
                 {/* Decorative gradient overlay */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#dbbb90]/20 to-transparent rounded-full blur-2xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
+                <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br from-[#dbbb90]/20 to-transparent rounded-full blur-2xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
                 
-                <div className="mb-6 text-center relative z-10">
+                <div className="mb-4 sm:mb-6 text-center relative z-10">
                   <motion.div
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ delay: 0.2 }}
                   >
-                    <h1 className="text-3xl md:text-4xl font-serif font-light text-gray-900 mb-3">
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-light text-gray-900 mb-2 sm:mb-3">
                       Get Started Today
                     </h1>
-                    <p className="text-gray-600 font-serif text-sm md:text-base leading-relaxed">
+                    <p className="text-gray-600 font-serif text-xs sm:text-sm md:text-base leading-relaxed px-2 sm:px-0">
                       Fill out the form below and our expert team will contact you within 24 hours
                     </p>
                   </motion.div>
@@ -278,24 +279,24 @@ export default function LandingPageContent() {
               variants={fadeInUp}
               transition={{ delay: 0.2 }}
             >
-              <div className="mb-6">
+              <div className="mb-4 sm:mb-6">
                 <motion.div 
-                  className="inline-block mb-4"
+                  className="flex justify-center lg:justify-start mb-4 sm:mb-5 md:mb-6"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.3 }}
                 >
-                  <span className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] bg-[#dbbb90]/10 px-4 py-2 rounded-full inline-block border border-[#dbbb90]/20 hover:bg-[#dbbb90]/20 transition-colors duration-300">
+                  <span className="text-sm sm:text-base md:text-lg font-serif font-medium uppercase tracking-widest sm:tracking-wider text-[#dbbb90] bg-[#dbbb90]/15 px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-3.5 rounded-full inline-block border-2 border-[#dbbb90]/30 hover:bg-[#dbbb90]/25 hover:border-[#dbbb90]/50 transition-all duration-300 whitespace-nowrap text-center shadow-sm hover:shadow-md">
                     Dubai's #1 Luxury Real Estate
                   </span>
                 </motion.div>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-light text-gray-900 mb-4 md:mb-6 leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 leading-tight px-2 sm:px-0">
                   Your Trusted Partner in
-                  <span className="block text-[#dbbb90] font-normal mt-2 bg-gradient-to-r from-[#dbbb90] to-[#C2A17B] bg-clip-text text-transparent">
+                  <span className="block text-[#dbbb90] font-normal mt-1 sm:mt-2 bg-gradient-to-r from-[#dbbb90] to-[#C2A17B] bg-clip-text text-transparent">
                     Dubai Real Estate
                   </span>
                 </h2>
-                <p className="text-base md:text-lg lg:text-xl text-gray-600 font-serif leading-relaxed mb-6 md:mb-8 max-w-xl">
+                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif leading-relaxed mb-4 sm:mb-6 md:mb-8 max-w-xl mx-auto lg:mx-0 px-2 sm:px-0">
                   Discover premium properties in Dubai's most prestigious locations. 
                   With years of experience and a commitment to excellence, we help you 
                   find your perfect home or investment opportunity.
@@ -304,59 +305,79 @@ export default function LandingPageContent() {
 
               {/* Enhanced Quick Stats */}
               <motion.div 
-                className="grid grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-4 sm:mb-6 md:mb-8"
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
               >
                 {stats.map((stat, index) => {
                   const Icon = stat.icon;
+
+                  // Define target link for each card
+                  const href =
+                    stat.label === "Happy Clients"
+                      ? "#testimonials"
+                      : stat.label === "Properties Sold"
+                      ? "/properties"
+                      : "/off-plan-projects-in-dubai";
+
                   return (
-                    <motion.div 
-                      key={index}
-                      className="bg-white rounded-xl p-4 md:p-5 shadow-lg border border-gray-100 hover:shadow-xl hover:border-[#dbbb90]/50 transition-all duration-300 group cursor-pointer"
-                      variants={fadeInScale}
-                      whileHover={{ y: -5, scale: 1.02 }}
-                    >
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 rounded-lg bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
-                          <Icon className="w-5 h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
+                    <Link key={index} href={href} className="block">
+                      <motion.div 
+                        className="bg-white rounded-2xl p-5 sm:p-6 md:p-7 shadow-xl border border-gray-100/50 hover:shadow-2xl hover:border-[#dbbb90]/40 transition-all duration-500 group cursor-pointer relative overflow-hidden h-full"
+                        variants={fadeInScale}
+                        whileHover={{ y: -8, scale: 1.03 }}
+                      >
+                        {/* Decorative gradient overlay on hover */}
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#dbbb90]/8 via-[#dbbb90]/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        
+                        {/* Subtle corner accent */}
+                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#dbbb90]/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        
+                        <div className="relative z-10 flex flex-col items-center text-center h-full justify-between">
+                          <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#dbbb90]/15 via-[#dbbb90]/10 to-[#dbbb90]/5 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-[#dbbb90] group-hover:via-[#C2A17B] group-hover:to-[#dbbb90] transition-all duration-500 mb-4 sm:mb-5 shadow-lg group-hover:shadow-xl group-hover:scale-110">
+                            <Icon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-[#dbbb90] group-hover:text-white transition-all duration-500" />
+                          </div>
+                          <div className="w-full flex-1 flex flex-col justify-center">
+                            <div className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#dbbb90] mb-2 sm:mb-3 group-hover:scale-105 transition-transform duration-300 leading-tight">
+                              {stat.value}
+                            </div>
+                            <div className="text-sm sm:text-base md:text-lg text-gray-700 font-serif font-medium tracking-wide">
+                              {stat.label}
+                            </div>
+                          </div>
                         </div>
-                        <div>
-                          <div className="text-xl md:text-2xl font-serif font-bold text-[#dbbb90]">{stat.value}</div>
-                          <div className="text-xs md:text-sm text-gray-600 font-serif">{stat.label}</div>
-                        </div>
-                      </div>
-                    </motion.div>
+                      </motion.div>
+                    </Link>
                   );
                 })}
               </motion.div>
 
               {/* Enhanced Contact Info */}
-              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4">
                 <motion.a
-                  href="tel:+97143307959"
-                  className="flex items-center gap-3 text-gray-700 hover:text-[#dbbb90] transition-all duration-300 font-serif group bg-white px-4 py-3 rounded-xl shadow-md hover:shadow-lg border border-gray-100 hover:border-[#dbbb90]/30"
-                  aria-label="Call us at +971 43 307 959"
+                  href="tel:+971547399300"
+                  className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-[#dbbb90] transition-all duration-300 font-serif group bg-white px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl shadow-md hover:shadow-lg border border-gray-100 hover:border-[#dbbb90]/30"
+                  aria-label="Call us at +971 54 739 9300"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
-                    <Phone className="w-5 h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors flex-shrink-0">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
                   </div>
-                  <span className="text-sm md:text-base font-medium">+971 43 307 959</span>
+                  <span className="text-xs sm:text-sm md:text-base font-medium truncate">+971 54 739 9300</span>
                 </motion.a>
                 <motion.a
                   href="mailto:info@rafazproperties.com"
-                  className="flex items-center gap-3 text-gray-700 hover:text-[#dbbb90] transition-all duration-300 font-serif group bg-white px-4 py-3 rounded-xl shadow-md hover:shadow-lg border border-gray-100 hover:border-[#dbbb90]/30"
+                  className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-[#dbbb90] transition-all duration-300 font-serif group bg-white px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl shadow-md hover:shadow-lg border border-gray-100 hover:border-[#dbbb90]/30"
                   aria-label="Email us at info@rafazproperties.com"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
-                    <Mail className="w-5 h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors flex-shrink-0">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#dbbb90] group-hover:text-white transition-colors" />
                   </div>
-                  <span className="text-sm md:text-base font-medium break-all">info@rafazproperties.com</span>
+                  <span className="text-xs sm:text-sm md:text-base font-medium break-all min-w-0">info@rafazproperties.com</span>
                 </motion.a>
               </div>
             </motion.div>
@@ -365,7 +386,7 @@ export default function LandingPageContent() {
       </section>
 
       {/* Enhanced Trust Indicators Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-white via-[#F8F6F0]/30 to-white px-4 md:px-6 lg:px-8 relative overflow-hidden">
+      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-b from-white via-[#F8F6F0]/30 to-white px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
@@ -374,7 +395,7 @@ export default function LandingPageContent() {
 
         <div className="container mx-auto max-w-7xl relative z-10">
           <motion.div 
-            className="text-center mb-12 md:mb-16"
+            className="text-center mb-8 sm:mb-12 md:mb-16"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -386,21 +407,21 @@ export default function LandingPageContent() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <span className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-4 inline-block">
+              <span className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-3 sm:mb-4 inline-block">
                 Trust & Excellence
               </span>
             </motion.div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-4 md:mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 px-2 sm:px-0">
               Why Clients Trust Rafaz Properties
             </h2>
-            <p className="text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
               We are committed to providing exceptional service and building lasting relationships with our clients. 
               Our track record speaks for itself.
             </p>
           </motion.div>
 
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -419,17 +440,17 @@ export default function LandingPageContent() {
                     {/* Gradient overlay on hover */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${indicator.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
                     
-                    <CardContent className="p-6 md:p-8 text-center h-full flex flex-col relative z-10">
-                      <div className={`w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${indicator.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500`}>
-                        <Icon className="w-8 h-8 md:w-10 md:h-10 text-white" />
+                    <CardContent className="p-4 sm:p-6 md:p-8 text-center h-full flex flex-col relative z-10">
+                      <div className={`w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 mx-auto mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-gradient-to-br ${indicator.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500`}>
+                        <Icon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-white" />
                       </div>
-                      <div className="text-2xl md:text-3xl font-serif font-bold text-[#dbbb90] mb-2 group-hover:scale-110 transition-transform duration-300">
+                      <div className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#dbbb90] mb-1 sm:mb-2 group-hover:scale-110 transition-transform duration-300">
                         {indicator.stat}
                       </div>
-                      <h3 className="text-lg md:text-xl font-serif font-semibold text-gray-900 mb-3 group-hover:text-[#dbbb90] transition-colors duration-300">
+                      <h3 className="text-base sm:text-lg md:text-xl font-serif font-semibold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#dbbb90] transition-colors duration-300">
                         {indicator.title}
                       </h3>
-                      <p className="text-gray-600 font-serif text-sm md:text-base leading-relaxed flex-grow">
+                      <p className="text-gray-600 font-serif text-xs sm:text-sm md:text-base leading-relaxed flex-grow">
                         {indicator.description}
                       </p>
                     </CardContent>
@@ -442,9 +463,9 @@ export default function LandingPageContent() {
       </section>
 
       {/* Enhanced About Company Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] px-4 md:px-6 lg:px-8 relative">
+      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] px-4 sm:px-6 md:px-8 lg:px-12 relative">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -453,24 +474,24 @@ export default function LandingPageContent() {
             >
               <div className="mb-6">
                 <motion.span 
-                  className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] inline-block mb-4"
+                  className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] inline-block mb-3 sm:mb-4"
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                 >
                   About Us
                 </motion.span>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mt-3 md:mt-4 mb-4 md:mb-6 leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mt-2 sm:mt-3 md:mt-4 mb-3 sm:mb-4 md:mb-6 leading-tight">
                   Rafaz Properties
-                  <span className="block text-[#dbbb90] font-normal mt-2">Your Real Estate Partner</span>
+                  <span className="block text-[#dbbb90] font-normal mt-1 sm:mt-2">Your Real Estate Partner</span>
                 </h2>
-                <p className="text-base md:text-lg text-gray-700 font-serif leading-relaxed mb-4 md:mb-6">
+                <p className="text-sm sm:text-base md:text-lg text-gray-700 font-serif leading-relaxed mb-3 sm:mb-4 md:mb-6">
                   Rafaz Properties is a premier real estate agency based in Dubai, UAE, specializing 
                   in luxury properties and exceptional service. With our deep knowledge of the Dubai 
                   real estate market, we connect discerning clients with exceptional properties in 
                   the most prestigious locations.
                 </p>
-                <p className="text-base md:text-lg text-gray-700 font-serif leading-relaxed mb-6 md:mb-8">
+                <p className="text-sm sm:text-base md:text-lg text-gray-700 font-serif leading-relaxed mb-4 sm:mb-6 md:mb-8">
                   Our team of experienced professionals is dedicated to understanding your unique 
                   needs and providing personalized solutions. Whether you're looking to buy, sell, 
                   or invest, we're here to guide you every step of the way with transparency, 
@@ -478,16 +499,16 @@ export default function LandingPageContent() {
                 </p>
                 
                 {/* Enhanced Company Info Card */}
-                <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl border border-gray-100 mb-6 hover:shadow-2xl transition-all duration-500 group">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors">
-                      <Building2 className="w-6 h-6 text-[#dbbb90] group-hover:text-white transition-colors" />
+                <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 shadow-xl border border-gray-100 mb-4 sm:mb-6 hover:shadow-2xl transition-all duration-500 group">
+                  <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-[#dbbb90]/10 flex items-center justify-center group-hover:bg-[#dbbb90] transition-colors flex-shrink-0">
+                      <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#dbbb90] group-hover:text-white transition-colors" />
                     </div>
-                    <h3 className="text-xl md:text-2xl font-serif font-semibold text-gray-900">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-semibold text-gray-900">
                       Company Information
                     </h3>
                   </div>
-                  <div className="space-y-4 text-gray-700 font-serif text-sm md:text-base">
+                  <div className="space-y-3 sm:space-y-4 text-gray-700 font-serif text-xs sm:text-sm md:text-base">
                     <motion.p 
                       className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F8F6F0] transition-colors"
                       whileHover={{ x: 5 }}
@@ -500,8 +521,8 @@ export default function LandingPageContent() {
                       whileHover={{ x: 5 }}
                     >
                       <Phone className="w-5 h-5 text-[#dbbb90] flex-shrink-0" />
-                      <a href="tel:+97143307959" className="hover:text-[#dbbb90] transition-colors font-medium" aria-label="Call us">
-                        +971 43 307 959
+                      <a href="tel:+971547399300" className="hover:text-[#dbbb90] transition-colors font-medium" aria-label="Call us">
+                        +971 54 739 9300
                       </a>
                     </motion.p>
                     <motion.p 
@@ -517,23 +538,33 @@ export default function LandingPageContent() {
                 </div>
 
                 {/* Key Highlights */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-5">
                   {[
-                    { label: "Years Experience", value: "10+" },
+                    // { label: "Years Experience", value: "10+" },
                     { label: "Properties Sold", value: "1000+" },
                     { label: "Happy Clients", value: "500+" },
                     { label: "Success Rate", value: "98%" }
                   ].map((item, index) => (
                     <motion.div
                       key={index}
-                      className="bg-white rounded-xl p-4 shadow-md border border-gray-100 text-center hover:shadow-lg transition-shadow"
+                      className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 shadow-lg border border-gray-100/50 text-center hover:shadow-xl hover:border-[#dbbb90]/40 transition-all duration-300 group relative overflow-hidden"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
+                      whileHover={{ y: -5, scale: 1.02 }}
                     >
-                      <div className="text-2xl font-serif font-bold text-[#dbbb90] mb-1">{item.value}</div>
-                      <div className="text-xs text-gray-600 font-serif">{item.label}</div>
+                      {/* Decorative gradient overlay on hover */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-[#dbbb90]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                      
+                      <div className="relative z-10">
+                        <div className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#dbbb90] mb-2 sm:mb-3 group-hover:scale-105 transition-transform duration-300">
+                          {item.value}
+                        </div>
+                        <div className="text-xs sm:text-sm md:text-base text-gray-700 font-serif font-medium tracking-wide">
+                          {item.label}
+                        </div>
+                      </div>
                     </motion.div>
                   ))}
                 </div>
@@ -547,7 +578,7 @@ export default function LandingPageContent() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="relative h-[400px] sm:h-[500px] md:h-[600px] rounded-3xl overflow-hidden shadow-2xl group">
+              <div className="relative h-[300px] xs:h-[350px] sm:h-[400px] md:h-[500px] lg:h-[600px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl group">
                 <Image
                   src="/images/building.jpg"
                   alt="Dubai Real Estate - Rafaz Properties"
@@ -560,20 +591,20 @@ export default function LandingPageContent() {
                 
                 {/* Floating badge */}
                 <motion.div 
-                  className="absolute -bottom-6 -right-6 bg-white rounded-2xl p-6 shadow-2xl border border-gray-100 hidden sm:block"
+                  className="absolute -bottom-4 sm:-bottom-6 -right-4 sm:-right-6 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl border border-gray-100 hidden sm:block"
                   initial={{ scale: 0, rotate: -10 }}
                   whileInView={{ scale: 1, rotate: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.5, type: "spring" }}
                   whileHover={{ scale: 1.05, rotate: 5 }}
                 >
-                  <div className="flex items-center gap-3 mb-2">
-                    <Award className="w-8 h-8 text-[#dbbb90]" />
+                  {/* <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+                    <Award className="w-6 h-6 sm:w-8 sm:h-8 text-[#dbbb90]" />
                     <div>
-                      <div className="text-3xl md:text-4xl font-serif font-bold text-[#dbbb90]">10+</div>
-                      <div className="text-xs md:text-sm text-gray-600 font-serif">Years of Excellence</div>
+                      <div className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#dbbb90]">10+</div>
+                      <div className="text-[10px] xs:text-xs sm:text-sm text-gray-600 font-serif">Years of Excellence</div>
                     </div>
-                  </div>
+                  </div> */}
                 </motion.div>
               </div>
             </motion.div>
@@ -582,7 +613,7 @@ export default function LandingPageContent() {
       </section>
 
       {/* Enhanced Services Section */}
-      <section className="py-16 md:py-24 bg-white px-4 md:px-6 lg:px-8 relative overflow-hidden">
+      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
@@ -591,30 +622,30 @@ export default function LandingPageContent() {
 
         <div className="container mx-auto max-w-7xl relative z-10">
           <motion.div 
-            className="text-center mb-12 md:mb-16"
+            className="text-center mb-8 sm:mb-12 md:mb-16"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={fadeInUp}
           >
             <motion.span
-              className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-4 inline-block"
+              className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-3 sm:mb-4 inline-block"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
               What We Offer
             </motion.span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-4 md:mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 px-2 sm:px-0">
               Our Services
             </h2>
-            <p className="text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
               Comprehensive real estate solutions tailored to your needs, from property sales to investment consulting
             </p>
           </motion.div>
 
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -633,20 +664,20 @@ export default function LandingPageContent() {
                     {/* Gradient background on hover */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
                     
-                    <CardContent className="p-6 md:p-8 h-full flex flex-col relative z-10">
-                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500`}>
-                        <Icon className="w-8 h-8 text-white" />
+                    <CardContent className="p-4 sm:p-6 md:p-8 h-full flex flex-col relative z-10">
+                      <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 sm:mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500`}>
+                        <Icon className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
                       </div>
-                      <h3 className="text-xl md:text-2xl font-serif font-semibold text-gray-900 mb-3 group-hover:text-[#dbbb90] transition-colors duration-300">
+                      <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-semibold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#dbbb90] transition-colors duration-300">
                         {service.title}
                       </h3>
-                      <p className="text-gray-600 font-serif text-sm md:text-base leading-relaxed mb-4 flex-grow">
+                      <p className="text-gray-600 font-serif text-xs sm:text-sm md:text-base leading-relaxed mb-3 sm:mb-4 flex-grow">
                         {service.description}
                       </p>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5 sm:space-y-2">
                         {service.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center gap-2 text-sm text-gray-600 font-serif">
-                            <CheckCircle className="w-4 h-4 text-[#dbbb90] flex-shrink-0" />
+                          <li key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-gray-600 font-serif">
+                            <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#dbbb90] flex-shrink-0" />
                             <span>{feature}</span>
                           </li>
                         ))}
@@ -661,7 +692,10 @@ export default function LandingPageContent() {
       </section>
 
       {/* Enhanced Testimonials Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] px-4 md:px-6 lg:px-8 relative overflow-hidden">
+      <section
+        id="testimonials"
+        className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden"
+      >
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
@@ -670,30 +704,30 @@ export default function LandingPageContent() {
 
         <div className="container mx-auto max-w-7xl relative z-10">
           <motion.div 
-            className="text-center mb-12 md:mb-16"
+            className="text-center mb-8 sm:mb-12 md:mb-16"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={fadeInUp}
           >
             <motion.span
-              className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-4 inline-block"
+              className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-3 sm:mb-4 inline-block"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
               Client Stories
             </motion.span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-4 md:mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 px-2 sm:px-0">
               What Our Clients Say
             </h2>
-            <p className="text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
               Don't just take our word for it - hear from our satisfied clients who have found their dream properties with us
             </p>
           </motion.div>
 
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -710,30 +744,30 @@ export default function LandingPageContent() {
                   {/* Decorative corner */}
                   <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#dbbb90]/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   
-                  <CardContent className="p-6 md:p-8 h-full flex flex-col relative z-10">
-                    <div className="flex items-center gap-1 mb-4">
+                  <CardContent className="p-4 sm:p-6 md:p-8 h-full flex flex-col relative z-10">
+                    <div className="flex items-center gap-0.5 sm:gap-1 mb-3 sm:mb-4">
                       {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 md:w-5 md:h-5 text-[#dbbb90] fill-current" />
+                        <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-[#dbbb90] fill-current" />
                       ))}
                     </div>
-                    <p className="text-gray-700 font-serif mb-6 leading-relaxed text-sm md:text-base flex-grow italic">
+                    <p className="text-gray-700 font-serif mb-4 sm:mb-6 leading-relaxed text-xs sm:text-sm md:text-base flex-grow italic">
                       "{testimonial.text}"
                     </p>
-                    <div className="border-t border-gray-200 pt-4">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#dbbb90] to-[#C2A17B] flex items-center justify-center text-white font-serif font-semibold text-sm">
+                    <div className="border-t border-gray-200 pt-3 sm:pt-4">
+                      <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#dbbb90] to-[#C2A17B] flex items-center justify-center text-white font-serif font-semibold text-xs sm:text-sm flex-shrink-0">
                           {testimonial.name.charAt(0)}
                         </div>
-                        <div>
-                          <p className="font-serif font-semibold text-gray-900 text-sm md:text-base">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-serif font-semibold text-gray-900 text-xs sm:text-sm md:text-base truncate">
                             {testimonial.name}
                           </p>
-                          <p className="text-xs md:text-sm text-gray-500 font-serif">
+                          <p className="text-[10px] xs:text-xs sm:text-sm text-gray-500 font-serif">
                             {testimonial.date}
                           </p>
                         </div>
                       </div>
-                      <p className="text-xs md:text-sm text-gray-600 font-serif mt-2">
+                      <p className="text-[10px] xs:text-xs sm:text-sm text-gray-600 font-serif mt-1 sm:mt-2 truncate">
                         {testimonial.property} • {testimonial.location}
                       </p>
                     </div>
@@ -746,7 +780,7 @@ export default function LandingPageContent() {
       </section>
 
       {/* Enhanced Property Information Section */}
-      <section className="py-16 md:py-24 bg-white px-4 md:px-6 lg:px-8 relative overflow-hidden">
+      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-0 left-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
@@ -755,30 +789,30 @@ export default function LandingPageContent() {
 
         <div className="container mx-auto max-w-7xl relative z-10">
           <motion.div 
-            className="text-center mb-12 md:mb-16"
+            className="text-center mb-8 sm:mb-12 md:mb-16"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={fadeInUp}
           >
             <motion.span
-              className="text-xs md:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-4 inline-block"
+              className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-3 sm:mb-4 inline-block"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
               Explore Properties
             </motion.span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-4 md:mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 px-2 sm:px-0">
               Dubai's Finest Properties
             </h2>
-            <p className="text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
               Explore our curated selection of luxury properties in Dubai's most prestigious locations
             </p>
           </motion.div>
 
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -818,7 +852,7 @@ export default function LandingPageContent() {
                 className="group"
               >
                 <Card className="border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-500 h-full flex flex-col bg-white">
-                  <div className={`relative h-48 md:h-56 overflow-hidden group-hover:scale-110 transition-transform duration-700 bg-gradient-to-br ${property.gradient}`}>
+                  <div className={`relative h-40 xs:h-44 sm:h-48 md:h-56 overflow-hidden group-hover:scale-110 transition-transform duration-700 bg-gradient-to-br ${property.gradient}`}>
                     <img
                       src={property.image}
                       alt={property.title}
@@ -826,26 +860,26 @@ export default function LandingPageContent() {
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent z-10"></div>
-                    <div className="absolute top-4 left-4 z-20">
-                      <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-xs font-serif font-semibold px-4 py-2 rounded-full shadow-lg">
+                    <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-20">
+                      <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-[10px] xs:text-xs font-serif font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-lg">
                         {property.badge}
                       </span>
                     </div>
                     {/* Hover overlay */}
                     <div className="absolute inset-0 bg-[#dbbb90]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
                   </div>
-                  <CardContent className="p-6 md:p-8 flex-grow flex flex-col">
-                    <h3 className="text-xl md:text-2xl font-serif font-semibold text-gray-900 mb-3 group-hover:text-[#dbbb90] transition-colors">
+                  <CardContent className="p-4 sm:p-6 md:p-8 flex-grow flex flex-col">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-semibold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#dbbb90] transition-colors">
                       {property.title}
                     </h3>
-                    <p className="text-gray-600 font-serif text-sm md:text-base mb-6 flex-grow leading-relaxed">
+                    <p className="text-gray-600 font-serif text-xs sm:text-sm md:text-base mb-4 sm:mb-6 flex-grow leading-relaxed">
                       {property.description}
                     </p>
-                    <ul className="space-y-3">
+                    <ul className="space-y-2 sm:space-y-3">
                       {property.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-3 text-sm md:text-base text-gray-700 font-serif">
-                          <div className="w-6 h-6 rounded-full bg-[#dbbb90]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#dbbb90] transition-colors">
-                            <CheckCircle className="w-4 h-4 text-[#dbbb90] group-hover:text-white transition-colors" />
+                        <li key={idx} className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base text-gray-700 font-serif">
+                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#dbbb90]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#dbbb90] transition-colors">
+                            <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#dbbb90] group-hover:text-white transition-colors" />
                           </div>
                           <span>{feature}</span>
                         </li>
@@ -860,7 +894,7 @@ export default function LandingPageContent() {
       </section>
 
       {/* Enhanced Final CTA Section */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-[#dbbb90] via-[#C2A17B] to-[#dbbb90] px-4 md:px-6 lg:px-8 relative overflow-hidden">
+      <section className="py-12 sm:py-16 md:py-20 lg:py-28 bg-gradient-to-br from-[#dbbb90] via-[#C2A17B] to-[#dbbb90] px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
         {/* Enhanced decorative elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
@@ -881,46 +915,52 @@ export default function LandingPageContent() {
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <Heart className="w-12 h-12 md:w-16 md:h-16 text-white mx-auto mb-6 animate-pulse" />
+            <Heart className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 text-white mx-auto mb-4 sm:mb-6 animate-pulse" />
           </motion.div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-light text-white mb-4 md:mb-6 leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-serif font-light text-white mb-3 sm:mb-4 md:mb-6 leading-tight px-2 sm:px-0">
             Ready to Find Your Dream Property?
           </h2>
-          <p className="text-base md:text-lg lg:text-xl text-white/95 font-serif mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 font-serif mb-6 sm:mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
             Contact us today and let our expert team help you find the perfect property in Dubai. 
             Your dream home is just one call away.
           </p>
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 md:gap-6 justify-center px-4 sm:px-0"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <motion.div variants={fadeInUp}>
+            <motion.div 
+              variants={fadeInUp} 
+              className="w-full sm:w-auto"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
               <Button
                 asChild
-                className="bg-white text-[#dbbb90] hover:bg-gray-50 font-serif px-8 md:px-10 py-6 md:py-7 text-base md:text-lg shadow-2xl hover:shadow-3xl transition-all duration-300 rounded-xl"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="bg-white text-[#dbbb90] hover:bg-gray-50 font-serif px-6 sm:px-8 md:px-10 py-5 sm:py-6 md:py-7 text-sm sm:text-base md:text-lg shadow-2xl hover:shadow-3xl transition-all duration-300 rounded-lg sm:rounded-xl w-full sm:w-auto"
               >
-                <a href="tel:+97143307959" aria-label="Call us at +971 43 307 959" className="flex items-center gap-2">
-                  <Phone className="w-5 h-5" />
+                <a href="tel:+971547399300" aria-label="Call us at +971 54 739 9300" className="flex items-center justify-center gap-2">
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                   Call Us Now
                 </a>
               </Button>
             </motion.div>
-            <motion.div variants={fadeInUp}>
+            <motion.div 
+              variants={fadeInUp} 
+              className="w-full sm:w-auto"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
               <Button
                 asChild
                 variant="outline"
-                className="border-2 border-white text-white hover:bg-white/20 font-serif px-8 md:px-10 py-6 md:py-7 text-base md:text-lg transition-all duration-300 rounded-xl backdrop-blur-sm"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="bg-white text-[#dbbb90] hover:bg-gray-50 font-serif px-6 sm:px-8 md:px-10 py-5 sm:py-6 md:py-7 text-sm sm:text-base md:text-lg shadow-2xl hover:shadow-3xl transition-all duration-300 rounded-lg sm:rounded-xl w-full sm:w-auto"
               >
-                <a href="mailto:info@rafazproperties.com" aria-label="Email us at info@rafazproperties.com" className="flex items-center gap-2">
-                  <Mail className="w-5 h-5" />
-                  Send Email
+                <a href="mailto:info@rafazproperties.com" aria-label="Email us at info@rafazproperties.com" className="flex items-center justify-center gap-2 text-white">
+                  <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span className="text-white font-medium">Send Email</span>
                 </a>
               </Button>
             </motion.div>
@@ -928,7 +968,7 @@ export default function LandingPageContent() {
           
           {/* Trust badges */}
           <motion.div 
-            className="mt-12 flex flex-wrap items-center justify-center gap-6 md:gap-8"
+            className="mt-8 sm:mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -941,9 +981,9 @@ export default function LandingPageContent() {
             ].map((badge, index) => {
               const Icon = badge.icon;
               return (
-                <div key={index} className="flex items-center gap-2 text-white/90">
-                  <Icon className="w-5 h-5" />
-                  <span className="text-sm font-serif">{badge.text}</span>
+                <div key={index} className="flex items-center gap-1.5 sm:gap-2 text-white/90">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span className="text-xs sm:text-sm font-serif">{badge.text}</span>
                 </div>
               );
             })}
