@@ -955,12 +955,11 @@ export default function LandingPageContent() {
             >
               <Button
                 asChild
-                variant="outline"
                 className="bg-white text-[#dbbb90] hover:bg-gray-50 font-serif px-6 sm:px-8 md:px-10 py-5 sm:py-6 md:py-7 text-sm sm:text-base md:text-lg shadow-2xl hover:shadow-3xl transition-all duration-300 rounded-lg sm:rounded-xl w-full sm:w-auto"
               >
-                <a href="mailto:info@rafazproperties.com" aria-label="Email us at info@rafazproperties.com" className="flex items-center justify-center gap-2 text-white">
-                  <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
-                  <span className="text-white font-medium">Send Email</span>
+                <a href="mailto:info@rafazproperties.com" aria-label="Email us at info@rafazproperties.com" className="flex items-center justify-center gap-2 text-[#dbbb90]">
+                  <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#dbbb90]" />
+                  Send Email
                 </a>
               </Button>
             </motion.div>
