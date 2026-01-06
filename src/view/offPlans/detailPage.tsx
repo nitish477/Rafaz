@@ -118,39 +118,54 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
             .replace(/\s+/g, '_') // Replace spaces with underscores
             .replace(/-/g, '_') // Normalize hyphens to underscores
             .replace(/_+/g, '_') // Remove duplicate underscores
+            .replace(/_+$/, '') // Remove trailing underscores
             .trim();
         };
+        
+        // Normalize the slug by trimming trailing underscores
+        const normalizedSlug = idParam.toLowerCase().replace(/_+$/, '').trim();
         
         // Verify it's the correct property by comparing slug - use same formatting as card
         const propertyNameRaw = propertyData.name || propertyData.title || propertyData.project_name || propertyData.property_name || '';
         const propertyNameFormatted = formatNameForSlug(propertyNameRaw);
-        const slugLower = idParam.toLowerCase();
-        const slugFormatted = formatNameForSlug(idParam.replace(/_/g, ' ')); // Convert slug back to name format, then format it
+        const slugLower = normalizedSlug;
+        const slugFormatted = formatNameForSlug(normalizedSlug.replace(/_/g, ' ')); // Convert slug back to name format, then format it
         
         // Also try matching with spaces
         const propertyNameWithSpaces = propertyNameRaw.toLowerCase();
-        const slugWithSpaces = idParam.toLowerCase().replace(/_/g, ' ');
+        const slugWithSpaces = normalizedSlug.replace(/_/g, ' ');
+        
+        // Normalize both for comparison
+        const normalizedProjectName = propertyNameFormatted.replace(/_+$/, '').trim();
+        const normalizedSlugLower = slugLower.replace(/_+$/, '').trim();
         
         // Check if property name matches slug - be more flexible
-        const isExactMatch = propertyNameFormatted === slugLower || 
+        const isExactMatch = normalizedProjectName === normalizedSlugLower ||
+                            propertyNameFormatted === slugLower || 
                             propertyNameFormatted === slugFormatted ||
                             propertyNameWithSpaces === slugWithSpaces ||
                             propertyNameFormatted.replace(/_/g, '') === slugLower.replace(/_/g, '') ||
-                            propertyNameRaw.toLowerCase().replace(/[^a-z0-9]/g, '') === idParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+                            propertyNameRaw.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedSlug.replace(/[^a-z0-9]/g, '') ||
+                            // Partial matches for cases like "greenwoods_phase_2" vs "greenwoods phase 2"
+                            normalizedProjectName.includes(normalizedSlugLower) ||
+                            normalizedSlugLower.includes(normalizedProjectName) ||
+                            propertyNameFormatted.includes(slugLower) ||
+                            slugLower.includes(propertyNameFormatted);
         
         if (!isExactMatch) {
           console.warn('OffPlan Detail - Property name mismatch! Expected:', slugLower, 'Got:', propertyNameFormatted);
           console.warn('OffPlan Detail - Property name raw:', propertyNameRaw);
           console.warn('OffPlan Detail - Still showing property as it might be correct');
           // Don't reject - show the property anyway as it might be the correct one
+          // The API returned this property, so it's likely the one we want
         } else {
           console.log('OffPlan Detail - Property name matches slug:', propertyNameFormatted);
         }
         
-        console.log('OffPlan Detail - Property name matches slug:', propertyNameFormatted);
         console.log('OffPlan Detail - Property data to set:', propertyData);
         console.log('OffPlan Detail - Property keys:', propertyData ? Object.keys(propertyData) : 'No property data');
         
+        // Always set the property if we got one from the API
         setProperty(propertyData);
         setError(null);
       } catch (error: any) {

@@ -9,8 +9,35 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const offplanId = params.offplanId;
   
+  // Default metadata to return if API call fails
+  const defaultMetadata: Metadata = {
+    title: "Off-Plan Project Details | Rafaz Properties",
+    description: "Discover premium off-plan projects in Dubai with Rafaz Properties.",
+    openGraph: {
+      title: "Off-Plan Project Details | Rafaz Properties",
+      description: "Discover premium off-plan projects in Dubai with Rafaz Properties.",
+      url: `https://rafazproperties.ae/off-plan-projects-in-dubai/details/${offplanId}`,
+      siteName: 'Rafaz Properties',
+      images: [
+        {
+          url: 'https://rafazproperties.ae/images/logo.png',
+          width: 1200,
+          height: 630,
+          alt: 'Rafaz Properties - Dubai Luxury Real Estate',
+        },
+      ],
+    },
+  };
+  
   try {
-    const res = await getPropertyById(offplanId);
+    // Add timeout to prevent hanging
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('Metadata generation timeout')), 5000)
+    );
+    
+    const apiPromise = getPropertyById(offplanId);
+    const res = await Promise.race([apiPromise, timeoutPromise]) as any;
+    
     const property = res?.projects?.[0];
     
     if (property) {
@@ -45,28 +72,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       };
     }
-  } catch (error) {
-    console.error('Error generating metadata:', error);
+  } catch (error: any) {
+    // Silently fail and return default metadata
+    // Don't log errors in metadata generation as it can cause issues
+    // The actual page will handle the error and show the property
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('Metadata generation failed, using defaults:', error?.message || error);
+    }
   }
   
-  return {
-    title: "Off-Plan Project Details | Rafaz Properties",
-    description: "Discover premium off-plan projects in Dubai with Rafaz Properties.",
-    openGraph: {
-      title: "Off-Plan Project Details | Rafaz Properties",
-      description: "Discover premium off-plan projects in Dubai with Rafaz Properties.",
-      url: `https://rafazproperties.ae/off-plan-projects-in-dubai/details/${offplanId}`,
-      siteName: 'Rafaz Properties',
-      images: [
-        {
-          url: 'https://rafazproperties.ae/images/logo.png',
-          width: 1200,
-          height: 630,
-          alt: 'Rafaz Properties - Dubai Luxury Real Estate',
-        },
-      ],
-    },
-  };
+  return defaultMetadata;
 }
 
 export default function OffPlaneDetails({ params }: Props) {

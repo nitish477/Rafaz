@@ -20,7 +20,7 @@ import { cn } from "@/src/lib/utils";
 import OffPlanCard from "@/src/view/offPlans/offPlanCard";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { Loader, X, Search } from "lucide-react";
-import { useEffect, useState, useCallback, useMemo, Suspense } from "react";
+import { useEffect, useState, useCallback, useMemo, useRef, Suspense } from "react";
 import { api } from "@/src/lib/axios";
 import Link from "next/link";
 // import LeadCaptureForm from "@/src/components/common/LeadCaptureForm";
@@ -111,6 +111,21 @@ function OffPlansPageContent() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalProperties, setTotalProperties] = useState(0);
+  
+  // Initialize page from URL query parameter on mount
+  useEffect(() => {
+    const pageParam = searchParams.get('page');
+    if (pageParam) {
+      const page = parseInt(pageParam, 10);
+      if (page > 0 && page !== currentPage) {
+        setCurrentPage(page);
+      }
+    } else if (currentPage !== 1) {
+      // If no page param and we're not on page 1, reset to page 1
+      // But only if filters haven't changed (to avoid resetting when coming back)
+      setCurrentPage(1);
+    }
+  }, [searchParams]);
 
   // Filter states
   const [filters, setFilters] = useState({
@@ -225,6 +240,9 @@ function OffPlansPageContent() {
   const handleFilterChange = useCallback((key: string, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
     
+    // When filters change, reset page to 1 in URL (will be handled by filter change effect)
+    // But don't navigate here for type changes - let the effect handle it
+    
     // Navigate when type changes
     if (key === "type") {
       if (value === "buy") {
@@ -257,9 +275,14 @@ function OffPlansPageContent() {
 
   // Track if filters have been initialized from URL
   const [filtersInitialized, setFiltersInitialized] = useState(false);
+  const [pageInitialized, setPageInitialized] = useState(false);
+  const prevFiltersRef = useRef(JSON.stringify(filters));
+  const isInitialMount = useRef(true);
+  const hasReadPageFromUrl = useRef(false);
   
-  // Initialize filters from URL on mount
+  // Initialize filters and page from URL on mount - CRITICAL: Do this FIRST
   useEffect(() => {
+    // Read area filter from URL
     const areaParam = searchParams.get('area');
     if (areaParam && !filtersInitialized) {
       const decodedArea = decodeURIComponent(areaParam);
@@ -269,25 +292,83 @@ function OffPlansPageContent() {
         community: decodedArea
       }));
       setFiltersInitialized(true);
-    } else if (!areaParam) {
+    } else if (!areaParam && !filtersInitialized) {
       setFiltersInitialized(true);
+    }
+    
+    // Read page from URL - ALWAYS check on mount or URL change
+    // This must happen BEFORE any fetch
+    if (!hasReadPageFromUrl.current) {
+      const pageParam = searchParams.get('page');
+      if (pageParam) {
+        const page = parseInt(pageParam, 10);
+        if (page > 0) {
+          console.log('🔵 Reading page from URL on mount:', page, 'Current page state:', currentPage);
+          // Force update even if currentPage is the same (to trigger fetch)
+          setCurrentPage(page);
+        }
+      } else {
+        // No page param - ensure we're on page 1
+        if (currentPage !== 1) {
+          console.log('🔵 No page param in URL, setting to page 1');
+          setCurrentPage(1);
+        }
+      }
+      hasReadPageFromUrl.current = true;
+      setPageInitialized(true);
+      isInitialMount.current = false;
     }
   }, [searchParams, filtersInitialized]);
   
-  // Automatically fetch properties when filters change (including from URL)
+  // Read page from URL when it changes (e.g., coming back from detail page)
   useEffect(() => {
-    if (filtersInitialized) {
-      setCurrentPage(1);
-      fetchproperty(1);
+    if (pageInitialized && hasReadPageFromUrl.current) {
+      const pageParam = searchParams.get('page');
+      if (pageParam) {
+        const page = parseInt(pageParam, 10);
+        if (page > 0 && page !== currentPage) {
+          console.log('🟢 Page changed in URL, updating from', currentPage, 'to:', page);
+          setCurrentPage(page);
+        }
+      } else {
+        // Page param removed - only reset to 1 if filters didn't change
+        // (This handles browser back button removing page param)
+        if (currentPage !== 1) {
+          console.log('🟡 Page param removed from URL, but keeping current page:', currentPage);
+          // Don't reset - let filter change detection handle it
+        }
+      }
     }
-  }, [filters, fetchproperty, filtersInitialized]);
+  }, [searchParams, pageInitialized]);
   
-  // Fetch properties when page changes
+  // Detect actual filter changes and reset to page 1
   useEffect(() => {
-    if (filtersInitialized) {
+    if (filtersInitialized && pageInitialized && !isInitialMount.current) {
+      const currentFiltersStr = JSON.stringify(filters);
+      const filtersChanged = prevFiltersRef.current !== currentFiltersStr;
+      
+      if (filtersChanged) {
+        console.log('Filters changed, resetting to page 1');
+        // Filters changed - reset to page 1 and update URL
+        prevFiltersRef.current = currentFiltersStr;
+        setCurrentPage(1);
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('page', '1');
+        router.push(`?${params.toString()}`, { scroll: false });
+      }
+    } else if (filtersInitialized && pageInitialized) {
+      // Update ref on initial mount
+      prevFiltersRef.current = JSON.stringify(filters);
+    }
+  }, [filters, filtersInitialized, pageInitialized, searchParams, router]);
+  
+  // Fetch properties when page changes (but only after initialization)
+  useEffect(() => {
+    if (filtersInitialized && pageInitialized) {
+      console.log('Fetching properties for page:', currentPage);
       fetchproperty(currentPage);
     }
-  }, [currentPage, fetchproperty, filtersInitialized]);
+  }, [currentPage, fetchproperty, filtersInitialized, pageInitialized]);
 
   useEffect(() => {
     searchDevelopers(developerSearch);
@@ -779,7 +860,7 @@ function OffPlansPageContent() {
         )}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 px-4 container mx-auto py-6">
           {property?.map((property, i) => (
-            <OffPlanCard data={property} key={i} />
+            <OffPlanCard data={property} key={i} currentPage={currentPage} />
           ))}
         </div>
 
@@ -787,7 +868,14 @@ function OffPlansPageContent() {
         {!loading && property.length > 0 && (
           <div className="flex justify-center items-center mt-12 mb-8 space-x-4">
             <button 
-              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              onClick={() => {
+                const newPage = Math.max(currentPage - 1, 1);
+                setCurrentPage(newPage);
+                // Update URL with page parameter
+                const params = new URLSearchParams(searchParams.toString());
+                params.set('page', newPage.toString());
+                router.push(`?${params.toString()}`, { scroll: false });
+              }}
               disabled={currentPage === 1}
               className={`px-6 py-3 rounded-lg font-bold transition-all duration-300 ${
                 currentPage === 1 
@@ -803,7 +891,14 @@ function OffPlansPageContent() {
             </span>
             
             <button 
-              onClick={() => setCurrentPage(prev => prev + 1)}
+              onClick={() => {
+                const newPage = currentPage + 1;
+                setCurrentPage(newPage);
+                // Update URL with page parameter
+                const params = new URLSearchParams(searchParams.toString());
+                params.set('page', newPage.toString());
+                router.push(`?${params.toString()}`, { scroll: false });
+              }}
               disabled={currentPage >= totalPages}
               className={`px-6 py-3 rounded-lg font-bold transition-all duration-300 ${
                 currentPage >= totalPages 

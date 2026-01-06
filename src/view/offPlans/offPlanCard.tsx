@@ -33,6 +33,11 @@ interface PropertyData {
   };
 }
 
+interface OffPlanCardProps {
+  data?: PropertyData;
+  currentPage?: number;
+}
+
 // URL Formatting Function
 // Converts project names to URL-friendly slugs with underscores
 function formatPropertyNameForUrl(name: string): string {
@@ -44,10 +49,11 @@ function formatPropertyNameForUrl(name: string): string {
     .replace(/\s+/g, '_') // Replace spaces with underscores
     .replace(/-/g, '_') // Normalize hyphens to underscores
     .replace(/_+/g, '_') // Remove duplicate underscores
+    .replace(/_+$/, '') // Remove trailing underscores
     .trim();
 }
 
-export default function OffPlanCard({ data }: { data?: PropertyData }) {
+export default function OffPlanCard({ data, currentPage }: OffPlanCardProps) {
     const router = useRouter();
     
     const handleCardClick = () => {
@@ -66,7 +72,11 @@ export default function OffPlanCard({ data }: { data?: PropertyData }) {
       console.log('OffPlanCard - Formatted slug:', projectSlug);
       
       // Always use slug, never fall back to ID
-      const url = `/off-plan-projects-in-dubai/details/${projectSlug}`;
+      // Include page parameter in URL to preserve it when going back
+      let url = `/off-plan-projects-in-dubai/details/${projectSlug}`;
+      if (currentPage && currentPage > 1) {
+        url += `?page=${currentPage}`;
+      }
       console.log('OffPlanCard - Final URL:', url);
       router.push(url);
     };

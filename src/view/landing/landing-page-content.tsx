@@ -588,27 +588,123 @@ export default function LandingPageContent() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
-                {/* Floating badge */}
-                <motion.div 
-                  className="absolute -bottom-4 sm:-bottom-6 -right-4 sm:-right-6 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl border border-gray-100 hidden sm:block"
-                  initial={{ scale: 0, rotate: -10 }}
-                  whileInView={{ scale: 1, rotate: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5, type: "spring" }}
-                  whileHover={{ scale: 1.05, rotate: 5 }}
-                >
-                  {/* <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
-                    <Award className="w-6 h-6 sm:w-8 sm:h-8 text-[#dbbb90]" />
-                    <div>
-                      <div className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#dbbb90]">10+</div>
-                      <div className="text-[10px] xs:text-xs sm:text-sm text-gray-600 font-serif">Years of Excellence</div>
-                    </div>
-                  </div> */}
-                </motion.div>
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Enhanced Property Information Section */}
+      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="container mx-auto max-w-7xl relative z-10">
+          <motion.div 
+            className="text-center mb-8 sm:mb-12 md:mb-16"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <motion.span
+              className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-3 sm:mb-4 inline-block"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              Explore Properties
+            </motion.span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 px-2 sm:px-0">
+              Dubai's Finest Properties
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
+              Explore our curated selection of luxury properties in Dubai's most prestigious locations
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {/* Property Types with enhanced design */}
+            {[
+              {
+                title: "Luxury Apartments",
+                description: "Stunning apartments in Dubai Marina, Downtown Dubai, and Business Bay with world-class amenities",
+                image: "/images/property1.jpeg",
+                badge: "Apartments",
+                features: ["1-4 Bedrooms", "Premium Locations", "Modern Amenities"],
+                gradient: "from-[#dbbb90] to-[#C2A17B]"
+              },
+              {
+                title: "Exclusive Villas",
+                description: "Spacious villas in Palm Jumeirah, Dubai Hills Estate, and other prime locations",
+                image: "/images/property2.jpeg",
+                badge: "Villas",
+                features: ["3-7 Bedrooms", "Private Gardens", "Luxury Finishes"],
+                gradient: "from-[#C2A17B] to-[#dbbb90]"
+              },
+              {
+                title: "Off-Plan Projects",
+                description: "Invest in Dubai's latest developments with exclusive pre-launch access and payment plans",
+                image: "/images/property3.jpeg",
+                badge: "Off-Plan",
+                features: ["Flexible Payment Plans", "High ROI Potential", "Developer Partnerships"],
+                gradient: "from-[#dbbb90] to-[#B8941F]"
+              }
+            ].map((property, index) => (
+              <motion.div 
+                key={index} 
+                variants={fadeInUp}
+                whileHover={{ y: -10, scale: 1.02 }}
+                className="group"
+              >
+                <Card className="border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-500 h-full flex flex-col bg-white">
+                  <div className={`relative h-40 xs:h-44 sm:h-48 md:h-56 overflow-hidden group-hover:scale-110 transition-transform duration-700 bg-gradient-to-br ${property.gradient}`}>
+                    <img
+                      src={property.image}
+                      alt={property.title}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent z-10"></div>
+                    <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-20">
+                      <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-[10px] xs:text-xs font-serif font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-lg">
+                        {property.badge}
+                      </span>
+                    </div>
+                    {/* Hover overlay */}
+                    <div className="absolute inset-0 bg-[#dbbb90]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                  </div>
+                  <CardContent className="p-4 sm:p-6 md:p-8 flex-grow flex flex-col">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-semibold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#dbbb90] transition-colors">
+                      {property.title}
+                    </h3>
+                    <p className="text-gray-600 font-serif text-xs sm:text-sm md:text-base mb-4 sm:mb-6 flex-grow leading-relaxed">
+                      {property.description}
+                    </p>
+                    <ul className="space-y-2 sm:space-y-3">
+                      {property.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base text-gray-700 font-serif">
+                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#dbbb90]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#dbbb90] transition-colors">
+                            <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#dbbb90] group-hover:text-white transition-colors" />
+                          </div>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
@@ -779,119 +875,7 @@ export default function LandingPageContent() {
         </div>
       </section>
 
-      {/* Enhanced Property Information Section */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#dbbb90]/5 rounded-full blur-3xl"></div>
-        </div>
-
-        <div className="container mx-auto max-w-7xl relative z-10">
-          <motion.div 
-            className="text-center mb-8 sm:mb-12 md:mb-16"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeInUp}
-          >
-            <motion.span
-              className="text-xs sm:text-sm font-serif uppercase tracking-wider text-[#dbbb90] mb-3 sm:mb-4 inline-block"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              Explore Properties
-            </motion.span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light text-gray-900 mb-3 sm:mb-4 md:mb-6 px-2 sm:px-0">
-              Dubai's Finest Properties
-            </h2>
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 md:px-0">
-              Explore our curated selection of luxury properties in Dubai's most prestigious locations
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            {/* Property Types with enhanced design */}
-            {[
-              {
-                title: "Luxury Apartments",
-                description: "Stunning apartments in Dubai Marina, Downtown Dubai, and Business Bay with world-class amenities",
-                image: "/images/property1.jpeg",
-                badge: "Apartments",
-                features: ["1-4 Bedrooms", "Premium Locations", "Modern Amenities"],
-                gradient: "from-[#dbbb90] to-[#C2A17B]"
-              },
-              {
-                title: "Exclusive Villas",
-                description: "Spacious villas in Palm Jumeirah, Dubai Hills Estate, and other prime locations",
-                image: "/images/property2.jpeg",
-                badge: "Villas",
-                features: ["3-7 Bedrooms", "Private Gardens", "Luxury Finishes"],
-                gradient: "from-[#C2A17B] to-[#dbbb90]"
-              },
-              {
-                title: "Off-Plan Projects",
-                description: "Invest in Dubai's latest developments with exclusive pre-launch access and payment plans",
-                image: "/images/property3.jpeg",
-                badge: "Off-Plan",
-                features: ["Flexible Payment Plans", "High ROI Potential", "Developer Partnerships"],
-                gradient: "from-[#dbbb90] to-[#B8941F]"
-              }
-            ].map((property, index) => (
-              <motion.div 
-                key={index} 
-                variants={fadeInUp}
-                whileHover={{ y: -10, scale: 1.02 }}
-                className="group"
-              >
-                <Card className="border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-500 h-full flex flex-col bg-white">
-                  <div className={`relative h-40 xs:h-44 sm:h-48 md:h-56 overflow-hidden group-hover:scale-110 transition-transform duration-700 bg-gradient-to-br ${property.gradient}`}>
-                    <img
-                      src={property.image}
-                      alt={property.title}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent z-10"></div>
-                    <div className="absolute top-3 sm:top-4 left-3 sm:left-4 z-20">
-                      <span className="bg-white/95 backdrop-blur-sm text-[#dbbb90] text-[10px] xs:text-xs font-serif font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-lg">
-                        {property.badge}
-                      </span>
-                    </div>
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-[#dbbb90]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
-                  </div>
-                  <CardContent className="p-4 sm:p-6 md:p-8 flex-grow flex flex-col">
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-semibold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#dbbb90] transition-colors">
-                      {property.title}
-                    </h3>
-                    <p className="text-gray-600 font-serif text-xs sm:text-sm md:text-base mb-4 sm:mb-6 flex-grow leading-relaxed">
-                      {property.description}
-                    </p>
-                    <ul className="space-y-2 sm:space-y-3">
-                      {property.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm md:text-base text-gray-700 font-serif">
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#dbbb90]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#dbbb90] transition-colors">
-                            <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#dbbb90] group-hover:text-white transition-colors" />
-                          </div>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      
 
       {/* Enhanced Final CTA Section */}
       <section className="py-12 sm:py-16 md:py-20 lg:py-28 bg-gradient-to-br from-[#dbbb90] via-[#C2A17B] to-[#dbbb90] px-4 sm:px-6 md:px-8 lg:px-12 relative overflow-hidden">
