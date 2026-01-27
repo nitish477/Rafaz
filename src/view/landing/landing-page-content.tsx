@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
+
+import { useMemo, useState, useEffect } from "react";
 import LeadForm from "@/src/components/common/LeadForm";
 import { Shield, Award, Users, CheckCircle, Star, Building2, MapPin, Home, TrendingUp, Phone, Mail, Clock, Globe, Heart, Zap, Target, Handshake, Briefcase } from "lucide-react";
 import { Card, CardContent } from "@/src/components/ui/card";
@@ -219,16 +220,71 @@ export default function LandingPageContent() {
     // { value: "10+", label: "Years Experience", icon: Award }
   ], []);
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check if device is mobile for video optimization
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section with Form */}
-      <section className="relative bg-gradient-to-br from-[#F8F6F0] via-white to-[#F8F6F0] pt-24 sm:pt-20 md:pt-24 lg:pt-28 pb-8 sm:pb-12 md:pb-16 lg:pb-20 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
-        {/* Enhanced decorative background elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#dbbb90]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
-          <div className="absolute bottom-0 left-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#dbbb90]/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-[250px] sm:w-[300px] md:w-[400px] h-[250px] sm:h-[300px] md:h-[400px] bg-[#dbbb90]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+      <section className="relative pt-24 sm:pt-20 md:pt-24 lg:pt-28 pb-8 sm:pb-12 md:pb-16 lg:pb-20 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden luxury-bg">
+        
+        {/* Bright Background Effects - Reduced opacity for cleaner look */}
+        <div className="absolute inset-0 luxury-bg-pattern opacity-10"></div>
+      
+        {/* Bright Animated Background Elements - Increased opacity for brightness */}
+        <div className="absolute top-10 left-10 w-32 h-32 luxury-bg-radial rounded-full animate-luxuryFloat opacity-50 blur-xl"></div>
+        <div className="absolute top-20 right-20 w-24 h-24 luxury-bg-gold rounded-full animate-luxuryBreathe opacity-40 blur-lg"></div>
+        <div className="absolute bottom-20 left-20 w-28 h-28 luxury-bg-bronze rounded-full animate-luxuryPulse opacity-45 blur-xl"></div>
+        <div className="absolute bottom-10 right-10 w-36 h-36 luxury-bg-radial rounded-full animate-luxuryFloat opacity-40 blur-2xl"></div>
+
+        {/* Hero Video Background - Mobile Optimized */}
+        <div className="absolute inset-0 w-full h-full z-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+            poster="/images/building.jpg"
+            preload={isMobile ? "none" : "auto"}
+            loading="lazy"
+            style={{
+              // Brighten the video for a lighter, more vibrant look
+              filter: "brightness(1.2) contrast(1.1) saturate(1.1)"
+            }}
+          >
+            <source src="/herooo.mp4" type="video/mp4" />
+            {/* Fallback for browsers that don't support video */}
+            <div 
+              className="w-full h-full bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: "url('/images/building.jpg')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                filter: "brightness(1.2) contrast(1.1)"
+              }}
+            />
+          </video>
         </div>
+
+        {/* Bright Gradient Overlays - Reduced darkness for brighter appearance */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/10 z-15" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#D4AF37]/10 to-transparent z-16" />
+        
+        {/* Light vignette for subtle edge darkening only */}
+        <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-black/15 z-17" />
         
         <div className="container mx-auto max-w-7xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
@@ -296,7 +352,7 @@ export default function LandingPageContent() {
                     Dubai Real Estate
                   </span>
                 </h2>
-                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 font-serif leading-relaxed mb-4 sm:mb-6 md:mb-8 max-w-xl mx-auto lg:mx-0 px-2 sm:px-0">
+                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white font-serif leading-relaxed mb-4 sm:mb-6 md:mb-8 max-w-xl mx-auto lg:mx-0 px-2 sm:px-0">
                   Discover premium properties in Dubai's most prestigious locations. 
                   With years of experience and a commitment to excellence, we help you 
                   find your perfect home or investment opportunity.
