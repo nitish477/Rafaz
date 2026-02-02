@@ -4,7 +4,7 @@ import { sendLeadEmail, LeadFormData } from '@/src/lib/email';
 // Helper function to parse budget range to budgetFrom and budgetTo
 function parseBudget(budget: string): { budgetFrom: number; budgetTo: number } {
   if (!budget) return { budgetFrom: 0, budgetTo: 0 };
-  
+
   const budgetMap: { [key: string]: { from: number; to: number } } = {
     'under-500k': { from: 0, to: 500000 },
     '500k-1m': { from: 500000, to: 1000000 },
@@ -13,8 +13,8 @@ function parseBudget(budget: string): { budgetFrom: number; budgetTo: number } {
     '5m-10m': { from: 5000000, to: 10000000 },
     'over-10m': { from: 10000000, to: 999999999 }
   };
-  
-  return budgetMap[budget] 
+
+  return budgetMap[budget]
     ? { budgetFrom: budgetMap[budget].from, budgetTo: budgetMap[budget].to }
     : { budgetFrom: 0, budgetTo: 0 };
 }
@@ -22,7 +22,7 @@ function parseBudget(budget: string): { budgetFrom: number; budgetTo: number } {
 // Helper function to map property type to Propfusion format
 function mapPropertyType(propertyType: string): string[] {
   if (!propertyType) return [];
-  
+
   const propertyTypeMap: { [key: string]: string } = {
     'apartment': 'Apartment',
     'villa': 'Villa',
@@ -32,7 +32,7 @@ function mapPropertyType(propertyType: string): string[] {
     'plot': 'Plot',
     'office': 'Office'
   };
-  
+
   const mappedType = propertyTypeMap[propertyType.toLowerCase()] || propertyType;
   return [mappedType];
 }
@@ -40,7 +40,7 @@ function mapPropertyType(propertyType: string): string[] {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    
+
     // Validate required fields
     if (!body.name || !body.email) {
       return NextResponse.json(
@@ -74,9 +74,9 @@ export async function POST(request: NextRequest) {
     // Prepare Propfusion API payload
     const { budgetFrom, budgetTo } = parseBudget(body.budget || '');
     const propertyTypeArray = mapPropertyType(body.propertyType || '');
-    
+
     const propfusionPayload = {
-      clientType: "sell",
+      clientType: body.clientType || "UNDEFINED",
       name: body.name.trim(),
       phone: body.phone?.trim() || "",
       secondryPhone: "",
@@ -125,8 +125,8 @@ export async function POST(request: NextRequest) {
 
     if (emailSent || propfusionSuccess) {
       return NextResponse.json(
-        { 
-          success: true, 
+        {
+          success: true,
           message: 'Lead submitted successfully. We will contact you soon!',
           propfusionSent: propfusionSuccess
         },

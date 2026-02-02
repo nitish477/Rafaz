@@ -5,36 +5,55 @@ import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
 import { Loader, CheckCircle, AlertCircle } from "lucide-react";
 
-function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?: string; agentId?: string }) {
+function EnquireForm({
+  type,
+  propertyId,
+  agentId,
+  clientType,
+}: {
+  type: string;
+  propertyId?: string;
+  agentId?: string;
+  clientType?: string;
+}) {
   const [formData, setFormData] = useState({
     name: "",
     surname: "",
     email: "",
     telephone: "",
-    message: ""
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitStatus('idle');
-    setErrorMessage('');
+    setSubmitStatus("idle");
+    setErrorMessage("");
+
+    const getClientType = (type: string | undefined) => {
+      const lowerType = type?.toLowerCase() || "";
+      if (lowerType === "rent") return "RENT";
+      if (lowerType === "buy" || lowerType === "sell") return "SELL";
+      return "UNDEFINED";
+    };
 
     try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
+      const response = await fetch("/api/leads", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           name: `${formData.name} ${formData.surname}`.trim(),
@@ -43,43 +62,50 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
           message: formData.message,
           source: `${type} Property Inquiry`,
           propertyId,
-          agentId
+          agentId,
+          clientType: getClientType(clientType),
         }),
       });
 
       const result = await response.json();
 
       if (response.ok) {
-        setSubmitStatus('success');
+        setSubmitStatus("success");
         setFormData({
           name: "",
           surname: "",
           email: "",
           telephone: "",
-          message: ""
+          message: "",
         });
       } else {
-        setSubmitStatus('error');
-        setErrorMessage(result.error || 'Something went wrong. Please try again.');
+        setSubmitStatus("error");
+        setErrorMessage(
+          result.error || "Something went wrong. Please try again.",
+        );
       }
     } catch (error) {
-      setSubmitStatus('error');
-      setErrorMessage('Network error. Please check your connection and try again.');
+      setSubmitStatus("error");
+      setErrorMessage(
+        "Network error. Please check your connection and try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  if (submitStatus === 'success') {
+  if (submitStatus === "success") {
     return (
       <div className="text-center p-4 sm:p-6">
         <CheckCircle className="w-10 h-10 sm:w-12 sm:h-12 text-green-500 mx-auto mb-3 sm:mb-4" />
-        <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-2">Thank You!</h3>
+        <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-2">
+          Thank You!
+        </h3>
         <p className="text-gray-600 mb-4 text-sm sm:text-base leading-relaxed">
           We've received your inquiry and will contact you within 24 hours.
         </p>
         <Button
-          onClick={() => setSubmitStatus('idle')}
+          onClick={() => setSubmitStatus("idle")}
           variant="outline"
           className="rounded-lg h-9 sm:h-10 text-sm"
         >
@@ -96,7 +122,7 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
           type="text"
           placeholder="Name"
           value={formData.name}
-          onChange={(e) => handleInputChange('name', e.target.value)}
+          onChange={(e) => handleInputChange("name", e.target.value)}
           required
           className="bg-white h-10 sm:h-12 px-3 sm:px-4 border border-gray-300 focus:border-brand-gold focus:ring-brand-gold font-mono rounded-lg text-sm sm:text-base"
         />
@@ -104,7 +130,7 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
           type="text"
           placeholder="Surname"
           value={formData.surname}
-          onChange={(e) => handleInputChange('surname', e.target.value)}
+          onChange={(e) => handleInputChange("surname", e.target.value)}
           required
           className="bg-white h-10 sm:h-12 px-3 sm:px-4 border border-gray-300 focus:border-brand-gold focus:ring-brand-gold font-mono rounded-lg text-sm sm:text-base"
         />
@@ -114,7 +140,7 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
           type="email"
           placeholder="Email"
           value={formData.email}
-          onChange={(e) => handleInputChange('email', e.target.value)}
+          onChange={(e) => handleInputChange("email", e.target.value)}
           required
           className="bg-white h-10 sm:h-12 px-3 sm:px-4 border border-gray-300 focus:border-brand-gold focus:ring-brand-gold font-mono rounded-lg text-sm sm:text-base"
         />
@@ -122,7 +148,7 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
           type="tel"
           placeholder="Telephone"
           value={formData.telephone}
-          onChange={(e) => handleInputChange('telephone', e.target.value)}
+          onChange={(e) => handleInputChange("telephone", e.target.value)}
           required
           className="bg-white h-10 sm:h-12 px-3 sm:px-4 border border-gray-300 focus:border-brand-gold focus:ring-brand-gold font-mono rounded-lg text-sm sm:text-base"
         />
@@ -131,12 +157,12 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
         <Textarea
           placeholder="Write your message here..."
           value={formData.message}
-          onChange={(e) => handleInputChange('message', e.target.value)}
+          onChange={(e) => handleInputChange("message", e.target.value)}
           className="bg-white min-h-[120px] sm:min-h-[150px] p-3 sm:p-4 border border-gray-300 focus:border-brand-gold focus:ring-brand-gold resize-y font-mono rounded-lg text-sm sm:text-base"
         />
       )}
 
-      {submitStatus === 'error' && (
+      {submitStatus === "error" && (
         <div className="flex items-center gap-2 text-red-600 text-xs sm:text-sm p-2 sm:p-3 bg-red-50 rounded-lg">
           <AlertCircle className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
           <span className="text-xs sm:text-sm">{errorMessage}</span>
@@ -146,7 +172,10 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
       <p className="text-xs text-gray-500 mt-3 sm:mt-4 font-mono leading-relaxed">
         By submitting this form you confirm that this website can store your
         submitted information and agree to our{" "}
-        <a href="/privacy-policy" className="text-brand-gold hover:underline font-mono">
+        <a
+          href="/privacy-policy"
+          className="text-brand-gold hover:underline font-mono"
+        >
           privacy policy
         </a>
         .
@@ -162,7 +191,7 @@ function EnquireForm({ type, propertyId, agentId }: { type: string; propertyId?:
             Submitting...
           </>
         ) : (
-          'Submit'
+          "Submit"
         )}
       </Button>
     </form>

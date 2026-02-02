@@ -21,22 +21,25 @@ export default function LeadCaptureForm({
   variant = "default",
   className = "",
   onSuccess,
-  buttonColor = "primary"
+  buttonColor = "primary",
 }: LeadCaptureFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    message: ""
+    message: "",
+    clientType: "SELL",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -44,18 +47,26 @@ export default function LeadCaptureForm({
     e.preventDefault();
     setIsSubmitting(true);
 
+    const getClientType = (type: string) => {
+      const lowerType = type?.toLowerCase() || "";
+      if (lowerType === "rent") return "RENT";
+      if (lowerType === "buy" || lowerType === "sell") return "SELL";
+      return "UNDEFINED";
+    };
+
     try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
+      const response = await fetch("/api/leads", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
           message: formData.message,
-          source: 'Lead Capture Form'
+          source: "Lead Capture Form",
+          clientType: getClientType(formData.clientType),
         }),
       });
 
@@ -64,19 +75,23 @@ export default function LeadCaptureForm({
       if (response.ok) {
         setIsSubmitted(true);
         onSuccess?.();
-        
+
         setFormData({
           name: "",
           email: "",
           phone: "",
-          message: ""
+          message: "",
+          clientType: "",
         });
       } else {
-        alert(result.error || 'There was an error submitting your form. Please try again.');
+        alert(
+          result.error ||
+            "There was an error submitting your form. Please try again.",
+        );
       }
     } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('There was an error submitting your form. Please try again.');
+      console.error("Error submitting form:", error);
+      alert("There was an error submitting your form. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -86,11 +101,13 @@ export default function LeadCaptureForm({
     return (
       <div className="text-center p-4 sm:p-8">
         <CheckCircle className="w-12 h-12 sm:w-16 sm:h-16 text-green-500 mx-auto mb-3 sm:mb-4" />
-        <h3 className="text-lg sm:text-2xl font-semibold text-gray-800 mb-2">Thank You!</h3>
+        <h3 className="text-lg sm:text-2xl font-semibold text-gray-800 mb-2">
+          Thank You!
+        </h3>
         <p className="text-gray-600 mb-4 text-sm sm:text-base leading-relaxed">
           We've received your inquiry and will contact you within 24 hours.
         </p>
-        <Button 
+        <Button
           onClick={() => setIsSubmitted(false)}
           variant="outline"
           className="rounded-lg h-9 sm:h-10 text-sm"
@@ -171,7 +188,8 @@ export default function LeadCaptureForm({
       </Button>
 
       <p className="text-xs text-gray-500 text-center">
-        By submitting this form, you agree to our privacy policy and terms of service.
+        By submitting this form, you agree to our privacy policy and terms of
+        service.
       </p>
     </form>
   );
@@ -198,16 +216,16 @@ export default function LeadCaptureForm({
   }
 
   return (
-    <Card className={`bg-gradient-to-br from-white to-gray-50 shadow-xl border-0 ${className}`}>
+    <Card
+      className={`bg-gradient-to-br from-white to-gray-50 shadow-xl border-0 ${className}`}
+    >
       <CardHeader className="text-center pb-4">
         <CardTitle className="text-2xl md:text-3xl font-semibold text-gray-800 mb-2">
           {title}
         </CardTitle>
         <p className="text-gray-600 text-lg">{subtitle}</p>
       </CardHeader>
-      <CardContent className="p-6 md:p-8">
-        {formContent}
-      </CardContent>
+      <CardContent className="p-6 md:p-8">{formContent}</CardContent>
     </Card>
   );
 }

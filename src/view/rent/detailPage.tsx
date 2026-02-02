@@ -12,7 +12,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { Dialog, DialogContent, DialogTitle } from "@/src/components/ui/dialog";
 
-export default function DetailPage({ id }: { id: string | string[] | undefined }) {
+export default function DetailPage({
+  id,
+}: {
+  id: string | string[] | undefined;
+}) {
   const [property, setProperty] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -24,83 +28,115 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
     setLoading(true);
     try {
       // Handle both string and array cases
-      const idParam = Array.isArray(id) ? id[0] : (id || '');
+      const idParam = Array.isArray(id) ? id[0] : id || "";
       if (!idParam) {
-        console.error('Rent Detail - No ID provided');
+        console.error("Rent Detail - No ID provided");
         setLoading(false);
         return;
       }
-      
-      console.log('Rent Detail - Fetching property with slug/ID:', idParam);
-      
+
+      console.log("Rent Detail - Fetching property with slug/ID:", idParam);
+
       // Check if it's a numeric ID - if so, fetch by ID first, then redirect to name-based URL
       if (/^\d+$/.test(idParam)) {
-        console.log('Rent Detail - Numeric ID detected, fetching property by ID first:', idParam);
+        console.log(
+          "Rent Detail - Numeric ID detected, fetching property by ID first:",
+          idParam,
+        );
         try {
           // Fetch by ID to get the property name
-          const res = await api.get(`/properties/get_properties_for_main_site?property_id=${idParam}`);
-          const propertyData = res?.data?.properties?.[0] || res?.data?.property || res?.data;
-          
+          const res = await api.get(
+            `/properties/get_properties_for_main_site?property_id=${idParam}`,
+          );
+          const propertyData =
+            res?.data?.properties?.[0] || res?.data?.property || res?.data;
+
           if (propertyData) {
             // Get the property name and redirect to name-based URL
-            const propertyName = propertyData.name || propertyData.title || propertyData.project_name || propertyData.property_name;
+            const propertyName =
+              propertyData.name ||
+              propertyData.title ||
+              propertyData.project_name ||
+              propertyData.property_name;
             if (propertyName) {
               const slug = propertyName
                 .toLowerCase()
-                .replace(/[^a-z0-9\s-]/g, '')
-                .replace(/\s+/g, '_')
-                .replace(/-/g, '_')
-                .replace(/_+/g, '_')
+                .replace(/[^a-z0-9\s-]/g, "")
+                .replace(/\s+/g, "_")
+                .replace(/-/g, "_")
+                .replace(/_+/g, "_")
                 .trim();
-              
-              console.log('Rent Detail - Redirecting to name-based URL:', `/rent/details/${slug}`);
+
+              console.log(
+                "Rent Detail - Redirecting to name-based URL:",
+                `/rent/details/${slug}`,
+              );
               window.location.href = `/rent/details/${slug}`;
               return;
             }
           }
         } catch (error) {
-          console.error('Rent Detail - Error fetching property by ID:', error);
+          console.error("Rent Detail - Error fetching property by ID:", error);
         }
-        
-        console.error('Rent Detail - Could not fetch property by ID or generate name-based URL');
+
+        console.error(
+          "Rent Detail - Could not fetch property by ID or generate name-based URL",
+        );
         setLoading(false);
         return;
       }
-      
+
       // The API function now handles only name-based lookups
       // Note: Rent uses the same API endpoint as buy, but with different query params
       const res = await getAllBuyPropertiesById(idParam as string);
-      console.log('Rent Detail - API Response:', res);
-      
+      console.log("Rent Detail - API Response:", res);
+
       // Get the exact property from response
       const propertyData = res?.properties?.[0];
-      
+
       if (!propertyData) {
-        console.error('Rent Detail - Property not found for slug:', idParam);
+        console.error("Rent Detail - Property not found for slug:", idParam);
         setLoading(false);
         return;
       }
-      
+
       // Verify it's the correct property by comparing slug - must match exactly
-      const propertyName = (propertyData.name || propertyData.title || '').toLowerCase().replace(/\s+/g, '_');
+      const propertyName = (propertyData.name || propertyData.title || "")
+        .toLowerCase()
+        .replace(/\s+/g, "_");
       const slugLower = idParam.toLowerCase();
-      const propertyNameWithSpaces = (propertyData.name || propertyData.title || '').toLowerCase();
-      const slugWithSpaces = idParam.toLowerCase().replace(/_/g, ' ');
-      
+      const propertyNameWithSpaces = (
+        propertyData.name ||
+        propertyData.title ||
+        ""
+      ).toLowerCase();
+      const slugWithSpaces = idParam.toLowerCase().replace(/_/g, " ");
+
       // Check if property name matches slug exactly
-      const isExactMatch = propertyName === slugLower || 
-                          propertyNameWithSpaces === slugWithSpaces ||
-                          propertyName.replace(/_/g, '') === slugLower.replace(/_/g, '');
-      
+      const isExactMatch =
+        propertyName === slugLower ||
+        propertyNameWithSpaces === slugWithSpaces ||
+        propertyName.replace(/_/g, "") === slugLower.replace(/_/g, "");
+
       if (!isExactMatch) {
-        console.error('Rent Detail - Property name mismatch! Expected:', slugLower, 'Got:', propertyName);
-        console.error('Rent Detail - This is the wrong property, not setting it');
+        console.error(
+          "Rent Detail - Property name mismatch! Expected:",
+          slugLower,
+          "Got:",
+          propertyName,
+        );
+        console.error(
+          "Rent Detail - This is the wrong property, not setting it",
+        );
         setLoading(false);
         return;
       }
-      
-      console.log('Rent Detail - Property name matches slug exactly:', propertyName);
-      console.log('Rent Detail - Property data:', propertyData);
+
+      console.log(
+        "Rent Detail - Property name matches slug exactly:",
+        propertyName,
+      );
+      console.log("Rent Detail - Property data:", propertyData);
       setProperty(propertyData);
     } catch (error) {
       console.error("Error fetching property details:", error);
@@ -117,7 +153,7 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
 
     const interval = setInterval(() => {
       setHeroImageIndex(
-        (prevIndex) => (prevIndex + 1) % property.photos.length
+        (prevIndex) => (prevIndex + 1) % property.photos.length,
       );
     }, 3000);
 
@@ -126,13 +162,13 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
 
   const nextImage = () => {
     setSelectedImageIndex((prev) =>
-      prev === property.photos.length - 1 ? 0 : prev + 1
+      prev === property.photos.length - 1 ? 0 : prev + 1,
     );
   };
 
   const prevImage = () => {
     setSelectedImageIndex((prev) =>
-      prev === 0 ? property.photos.length - 1 : prev - 1
+      prev === 0 ? property.photos.length - 1 : prev - 1,
     );
   };
 
@@ -149,10 +185,10 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
   if (!property?.photos || property.photos.length === 0) {
     return <div>Loading...</div>;
   }
-  
+
   return (
     <div className="luxury-bg">
-      <section 
+      <section
         className="relative h-screen w-full flex items-center justify-center text-center overflow-hidden"
         onMouseMove={handleMouseMove}
       >
@@ -174,10 +210,11 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
                     : "opacity-0 z-0"
                 }`}
                 style={{
-                  transform: index === heroImageIndex 
-                    ? `scale(1.1) translate(${(mousePosition.x - 50) * 0.02}%, ${(mousePosition.y - 50) * 0.02}%)`
-                    : 'scale(1)',
-                  transformOrigin: 'center center'
+                  transform:
+                    index === heroImageIndex
+                      ? `scale(1.1) translate(${(mousePosition.x - 50) * 0.02}%, ${(mousePosition.y - 50) * 0.02}%)`
+                      : "scale(1)",
+                  transformOrigin: "center center",
                 }}
               />
             ))}
@@ -202,7 +239,8 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
             {property?.title}
           </h1>
           <p className="text-lg font-light mb-12 tracking-wider uppercase text-primary">
-            {property?.location?.city} {property?.location?.community} {property?.location?.sub_community}
+            {property?.location?.city} {property?.location?.community}{" "}
+            {property?.location?.sub_community}
           </p>
         </div>
       </section>
@@ -241,7 +279,7 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
                       ) : (
                         <div className="w-full h-full bg-gradient-to-br from-[#dbbb90] to-[#C2A17B] flex items-center justify-center">
                           <span className="text-lg font-bold text-white">
-                            {property.agent.name?.charAt(0) || 'A'}
+                            {property.agent.name?.charAt(0) || "A"}
                           </span>
                         </div>
                       )}
@@ -260,24 +298,33 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
                   </div>
                   <div className="flex gap-2">
                     <a
-                      href={`https://wa.me/${property.agent.phone?.replace(/[^0-9]/g, '')}?text=Hi ${property.agent.name}, I'm interested in ${property.name}`}
+                      href={`https://wa.me/${property.agent.phone?.replace(/[^0-9]/g, "")}?text=Hi ${property.agent.name}, I'm interested in ${property.name}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                     >
-                      <Icon icon="iconoir:whatsapp-solid" className="w-5 h-5 text-white" />
+                      <Icon
+                        icon="iconoir:whatsapp-solid"
+                        className="w-5 h-5 text-white"
+                      />
                     </a>
                     <a
                       href={`tel:${property.agent.phone}`}
                       className="w-10 h-10 bg-[#dbbb90] hover:bg-[#C2A17B] rounded-full flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                     >
-                      <Icon icon="line-md:phone-call-filled" className="w-5 h-5 text-white" />
+                      <Icon
+                        icon="line-md:phone-call-filled"
+                        className="w-5 h-5 text-white"
+                      />
                     </a>
                     <a
                       href={`mailto:${property.agent.email}?subject=Inquiry about ${property.name}`}
                       className="w-10 h-10 bg-gray-700 hover:bg-gray-800 rounded-full flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                     >
-                      <Icon icon="material-symbols:mail-outline" className="w-5 h-5 text-white" />
+                      <Icon
+                        icon="material-symbols:mail-outline"
+                        className="w-5 h-5 text-white"
+                      />
                     </a>
                   </div>
                 </div>
@@ -305,10 +352,8 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
                 </p>{" "}
                 <p>
                   {" "}
-                  <strong className="font-bold">
-                    Property Status:
-                  </strong>{" "}
-                  For Rent
+                  <strong className="font-bold">Property Status:</strong> For
+                  Rent
                 </p>
                 <p>
                   <strong className="font-bold">Bedrooms:</strong>{" "}
@@ -472,13 +517,12 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
           </div>
         )}
 
-
         <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
           <h2 className="text-3xl font-serif text-primary mb-8">Enquire</h2>
           <EnquireForm type="contact" />
         </div>
       </section>
-      
+
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <AnimatePresence>
           <DialogContent className="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl bg-[#F2EEE8] rounded-lg px-8 py-4">
@@ -507,7 +551,7 @@ export default function DetailPage({ id }: { id: string | string[] | undefined }
                 />
               </DialogTitle>
 
-              <EnquireForm type="contact" />
+              <EnquireForm type="contact" clientType="rent" />
             </motion.div>
           </DialogContent>
         </AnimatePresence>
